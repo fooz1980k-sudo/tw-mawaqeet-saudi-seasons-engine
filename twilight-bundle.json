@@ -207,7 +207,7 @@
               "label": "الرابط",
               "required": false,
               "value": "",
-              "placeholder": "https://"
+              "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
             },
             {
               "id": "coupon",
@@ -337,16 +337,6 @@
           "maximum": 45
         },
         {
-          "id": "preview_date",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🧪 جرّب تاريخاً (داخل المحرر فقط)",
-          "required": false,
-          "value": ""
-        },
-        {
           "id": "pay_day",
           "icon": "sicon-hashtag",
           "type": "number",
@@ -391,13 +381,14 @@
         },
         {
           "id": "school_date",
-          "icon": "sicon-calendar-time",
+          "icon": "sicon-format-text-alt",
           "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🎒 تاريخ أول يوم دراسي",
+          "label": "🎒 تاريخ أول يوم دراسي بصيغة 2027-08-22 (اتركه فارغاً للتقدير التلقائي)",
+          "format": "text",
           "required": false,
-          "value": ""
+          "maxLength": 10,
+          "value": "",
+          "placeholder": "2027-08-22"
         },
         {
           "id": "wf_days",
@@ -417,7 +408,8 @@
           "format": "switch",
           "label": "🗓️ رمضان",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_eid_fitr",
@@ -426,7 +418,8 @@
           "format": "switch",
           "label": "🗓️ عيد الفطر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_hajj",
@@ -435,7 +428,8 @@
           "format": "switch",
           "label": "🗓️ عشر ذي الحجة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_arafah",
@@ -444,7 +438,8 @@
           "format": "switch",
           "label": "🗓️ يوم عرفة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_eid_adha",
@@ -453,7 +448,8 @@
           "format": "switch",
           "label": "🗓️ عيد الأضحى",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_hijri_new_year",
@@ -462,7 +458,8 @@
           "format": "switch",
           "label": "🗓️ رأس السنة الهجرية",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_founding",
@@ -471,7 +468,8 @@
           "format": "switch",
           "label": "🗓️ يوم التأسيس",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_national",
@@ -480,7 +478,8 @@
           "format": "switch",
           "label": "🗓️ اليوم الوطني",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_white_friday",
@@ -489,7 +488,8 @@
           "format": "switch",
           "label": "🗓️ الجمعة البيضاء",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_payday",
@@ -498,7 +498,8 @@
           "format": "switch",
           "label": "🗓️ موسم الرواتب",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_citizen",
@@ -507,7 +508,8 @@
           "format": "switch",
           "label": "🗓️ حساب المواطن",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_mothers",
@@ -516,7 +518,8 @@
           "format": "switch",
           "label": "🗓️ يوم الأم",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_back_to_school",
@@ -525,7 +528,8 @@
           "format": "switch",
           "label": "🗓️ العودة للمدارس",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_summer",
@@ -534,7 +538,8 @@
           "format": "switch",
           "label": "🗓️ الصيف",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_winter",
@@ -543,7 +548,8 @@
           "format": "switch",
           "label": "🗓️ الشتاء",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "store_colors",
@@ -552,7 +558,18 @@
           "format": "switch",
           "label": "استخدم ألوان متجرك بدل ألوان الموسم",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_palette",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 ألوان مخصصة ثابتة بدل ألوان كل موسم التلقائية",
+          "required": false,
+          "value": false,
+          "selected": false
         },
         {
           "id": "color1",
@@ -560,9 +577,9 @@
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون الموسم الأساسي (فارغ = تلقائي)",
+          "label": "اللون الأساسي (مع الألوان المخصصة)",
           "required": false,
-          "value": ""
+          "value": "#3b1f5c"
         },
         {
           "id": "color2",
@@ -570,9 +587,9 @@
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون الموسم الذهبي",
+          "label": "اللون الذهبي (مع الألوان المخصصة)",
           "required": false,
-          "value": ""
+          "value": "#d4af37"
         },
         {
           "id": "color3",
@@ -580,9 +597,9 @@
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون النص",
+          "label": "لون النص (مع الألوان المخصصة)",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "decor",
@@ -591,7 +608,8 @@
           "format": "switch",
           "label": "زينة الموسم المرسومة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "last_days",
@@ -600,7 +618,8 @@
           "format": "switch",
           "label": "🧠 «آخر أيام…» تلقائياً في نهاية الموسم",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "chip_occ",
@@ -609,7 +628,8 @@
           "format": "switch",
           "label": "شارة اسم الموسم",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "chip_left",
@@ -618,7 +638,8 @@
           "format": "switch",
           "label": "شارة «باقي X يوم»",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "chip_day",
@@ -627,7 +648,8 @@
           "format": "switch",
           "label": "شارة «اليوم X رمضان»",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "chip_date",
@@ -636,16 +658,17 @@
           "format": "switch",
           "label": "التاريخ الهجري والميلادي",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "image",
           "icon": "sicon-image-landscape",
           "type": "string",
           "format": "image",
-          "label": "صورة عامة",
+          "label": "صورة عامة (تظهر بجانب النص)",
           "required": false,
-          "value": ""
+          "value": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mawaqeet-saudi-seasons-engine/main/previews/media/gifts.jpg"
         },
         {
           "id": "img_ramadan",
@@ -732,12 +755,12 @@
           "id": "button",
           "icon": "sicon-format-text-alt",
           "type": "string",
-          "label": "نص الزر (فارغ = حسب الموسم)",
+          "label": "نص الزر (اتركه فارغاً ليتغيّر حسب الموسم تلقائياً)",
           "format": "text",
           "required": false,
           "maxLength": 30,
           "value": "",
-          "placeholder": "",
+          "placeholder": "مثال: تسوّق عروض الموسم",
           "multilanguage": true
         },
         {
@@ -748,7 +771,7 @@
           "label": "رابط الزر",
           "required": false,
           "value": "",
-          "placeholder": "https://"
+          "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
         },
         {
           "id": "fallback_show",
@@ -757,7 +780,8 @@
           "format": "switch",
           "label": "عند عدم وجود موسم: اعرض نصاً احتياطياً",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "fallback_title",
@@ -767,7 +791,7 @@
           "format": "text",
           "required": false,
           "maxLength": 80,
-          "value": "",
+          "value": "اختيارات تليق بكل وقت",
           "placeholder": "",
           "multilanguage": true
         },
@@ -779,7 +803,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 200,
-          "value": "",
+          "value": "تشكيلة مختارة من متجرنا، وعروض المواسم توصلك أول بأول",
           "placeholder": "",
           "multilanguage": true
         },
@@ -812,7 +836,8 @@
           "format": "switch",
           "label": "منتجات عائمة من متجرك",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "products",
@@ -920,14 +945,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -937,7 +972,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -947,7 +982,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -957,7 +992,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -967,7 +1002,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -1251,7 +1286,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -1360,7 +1396,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -1369,7 +1406,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -1378,27 +1416,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -1418,7 +1437,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "4fedf537-67cb-5298-aa80-31743eeec8ba",
@@ -1684,7 +1704,7 @@
               "label": "الرابط",
               "required": false,
               "value": "",
-              "placeholder": "https://"
+              "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
             }
           ],
           "value": []
@@ -1696,7 +1716,8 @@
           "format": "switch",
           "label": "إظهار التاريخ الهجري والميلادي",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "show_seconds",
@@ -1705,7 +1726,8 @@
           "format": "switch",
           "label": "إظهار الثواني",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "show_next",
@@ -1714,7 +1736,8 @@
           "format": "switch",
           "label": "إظهار المناسبات التالية",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "next_count",
@@ -1747,7 +1770,7 @@
           "label": "رابط الزر",
           "required": false,
           "value": "",
-          "placeholder": "https://"
+          "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
         },
         {
           "id": "decor",
@@ -1756,7 +1779,8 @@
           "format": "switch",
           "label": "زينة المناسبة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "store_colors",
@@ -1765,7 +1789,18 @@
           "format": "switch",
           "label": "استخدم ألوان متجرك بدل ألوان الموسم",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_palette",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 ألوان مخصصة ثابتة بدل ألوان كل موسم التلقائية",
+          "required": false,
+          "value": false,
+          "selected": false
         },
         {
           "id": "color1",
@@ -1773,9 +1808,9 @@
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون الموسم الأساسي (فارغ = تلقائي)",
+          "label": "اللون الأساسي (مع الألوان المخصصة)",
           "required": false,
-          "value": ""
+          "value": "#3b1f5c"
         },
         {
           "id": "color2",
@@ -1783,9 +1818,9 @@
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون الموسم الذهبي",
+          "label": "اللون الذهبي (مع الألوان المخصصة)",
           "required": false,
-          "value": ""
+          "value": "#d4af37"
         },
         {
           "id": "color3",
@@ -1793,9 +1828,9 @@
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون النص",
+          "label": "لون النص (مع الألوان المخصصة)",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "lead_days",
@@ -1807,16 +1842,6 @@
           "value": 14,
           "minimum": 0,
           "maximum": 45
-        },
-        {
-          "id": "preview_date",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🧪 جرّب تاريخاً (داخل المحرر فقط)",
-          "required": false,
-          "value": ""
         },
         {
           "id": "pay_day",
@@ -1863,13 +1888,14 @@
         },
         {
           "id": "school_date",
-          "icon": "sicon-calendar-time",
+          "icon": "sicon-format-text-alt",
           "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🎒 تاريخ أول يوم دراسي",
+          "label": "🎒 تاريخ أول يوم دراسي بصيغة 2027-08-22 (اتركه فارغاً للتقدير التلقائي)",
+          "format": "text",
           "required": false,
-          "value": ""
+          "maxLength": 10,
+          "value": "",
+          "placeholder": "2027-08-22"
         },
         {
           "id": "wf_days",
@@ -1889,7 +1915,8 @@
           "format": "switch",
           "label": "🗓️ رمضان",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_eid_fitr",
@@ -1898,7 +1925,8 @@
           "format": "switch",
           "label": "🗓️ عيد الفطر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_hajj",
@@ -1907,7 +1935,8 @@
           "format": "switch",
           "label": "🗓️ عشر ذي الحجة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_arafah",
@@ -1916,7 +1945,8 @@
           "format": "switch",
           "label": "🗓️ يوم عرفة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_eid_adha",
@@ -1925,7 +1955,8 @@
           "format": "switch",
           "label": "🗓️ عيد الأضحى",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_hijri_new_year",
@@ -1934,7 +1965,8 @@
           "format": "switch",
           "label": "🗓️ رأس السنة الهجرية",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_founding",
@@ -1943,7 +1975,8 @@
           "format": "switch",
           "label": "🗓️ يوم التأسيس",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_national",
@@ -1952,7 +1985,8 @@
           "format": "switch",
           "label": "🗓️ اليوم الوطني",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_white_friday",
@@ -1961,7 +1995,8 @@
           "format": "switch",
           "label": "🗓️ الجمعة البيضاء",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_payday",
@@ -1970,7 +2005,8 @@
           "format": "switch",
           "label": "🗓️ موسم الرواتب",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_citizen",
@@ -1979,7 +2015,8 @@
           "format": "switch",
           "label": "🗓️ حساب المواطن",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_mothers",
@@ -1988,7 +2025,8 @@
           "format": "switch",
           "label": "🗓️ يوم الأم",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_back_to_school",
@@ -1997,7 +2035,8 @@
           "format": "switch",
           "label": "🗓️ العودة للمدارس",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_summer",
@@ -2006,7 +2045,8 @@
           "format": "switch",
           "label": "🗓️ الصيف",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_winter",
@@ -2015,7 +2055,8 @@
           "format": "switch",
           "label": "🗓️ الشتاء",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_theme",
@@ -2070,14 +2111,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -2087,7 +2138,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -2097,7 +2148,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -2107,7 +2158,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -2117,7 +2168,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -2401,7 +2452,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -2510,7 +2562,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -2519,7 +2572,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -2528,27 +2582,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -2568,7 +2603,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "fcd16743-88e0-5bd9-8c71-cefbad484a9e",
@@ -2611,7 +2647,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 260,
-          "value": "",
+          "value": "اعرف مواعيد المواسم القادمة وعروضنا فيها، وفعّل التذكير بضغطة",
           "placeholder": "",
           "multilanguage": true
         },
@@ -2622,7 +2658,8 @@
           "format": "switch",
           "label": "إظهار العنوان والوصف",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "offers",
@@ -2759,7 +2796,7 @@
               "label": "الرابط",
               "required": false,
               "value": "",
-              "placeholder": "https://"
+              "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
             }
           ],
           "value": []
@@ -2793,7 +2830,8 @@
           "format": "switch",
           "label": "زر «ذكّرني» يضيف المناسبة لتقويم الجوال",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "show_hijri",
@@ -2802,7 +2840,8 @@
           "format": "switch",
           "label": "التاريخ الهجري",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "dedupe_monthly",
@@ -2811,7 +2850,8 @@
           "format": "switch",
           "label": "🧠 اعرض أقرب راتب/حساب مواطن فقط",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "year_bar",
@@ -2820,7 +2860,8 @@
           "format": "switch",
           "label": "شريط تقدم السنة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "layout",
@@ -2848,16 +2889,6 @@
               "key": "h"
             }
           ]
-        },
-        {
-          "id": "preview_date",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🧪 جرّب تاريخاً (داخل المحرر فقط)",
-          "required": false,
-          "value": ""
         },
         {
           "id": "pay_day",
@@ -2904,13 +2935,14 @@
         },
         {
           "id": "school_date",
-          "icon": "sicon-calendar-time",
+          "icon": "sicon-format-text-alt",
           "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🎒 تاريخ أول يوم دراسي",
+          "label": "🎒 تاريخ أول يوم دراسي بصيغة 2027-08-22 (اتركه فارغاً للتقدير التلقائي)",
+          "format": "text",
           "required": false,
-          "value": ""
+          "maxLength": 10,
+          "value": "",
+          "placeholder": "2027-08-22"
         },
         {
           "id": "wf_days",
@@ -2930,7 +2962,8 @@
           "format": "switch",
           "label": "🗓️ رمضان",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_eid_fitr",
@@ -2939,7 +2972,8 @@
           "format": "switch",
           "label": "🗓️ عيد الفطر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_hajj",
@@ -2948,7 +2982,8 @@
           "format": "switch",
           "label": "🗓️ عشر ذي الحجة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_arafah",
@@ -2957,7 +2992,8 @@
           "format": "switch",
           "label": "🗓️ يوم عرفة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_eid_adha",
@@ -2966,7 +3002,8 @@
           "format": "switch",
           "label": "🗓️ عيد الأضحى",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_hijri_new_year",
@@ -2975,7 +3012,8 @@
           "format": "switch",
           "label": "🗓️ رأس السنة الهجرية",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_founding",
@@ -2984,7 +3022,8 @@
           "format": "switch",
           "label": "🗓️ يوم التأسيس",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_national",
@@ -2993,7 +3032,8 @@
           "format": "switch",
           "label": "🗓️ اليوم الوطني",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_white_friday",
@@ -3002,7 +3042,8 @@
           "format": "switch",
           "label": "🗓️ الجمعة البيضاء",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_payday",
@@ -3011,7 +3052,8 @@
           "format": "switch",
           "label": "🗓️ موسم الرواتب",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_citizen",
@@ -3020,7 +3062,8 @@
           "format": "switch",
           "label": "🗓️ حساب المواطن",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_mothers",
@@ -3029,7 +3072,8 @@
           "format": "switch",
           "label": "🗓️ يوم الأم",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_back_to_school",
@@ -3038,7 +3082,8 @@
           "format": "switch",
           "label": "🗓️ العودة للمدارس",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_summer",
@@ -3047,7 +3092,8 @@
           "format": "switch",
           "label": "🗓️ الصيف",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_winter",
@@ -3056,7 +3102,8 @@
           "format": "switch",
           "label": "🗓️ الشتاء",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_theme",
@@ -3111,14 +3158,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -3128,7 +3185,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -3138,7 +3195,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -3148,7 +3205,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -3158,7 +3215,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -3442,7 +3499,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -3551,7 +3609,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -3560,7 +3619,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -3569,27 +3629,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -3609,7 +3650,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "817d0cd6-5a0f-552e-9d0b-22616c1e679f",
@@ -3786,11 +3828,11 @@
           "id": "signature",
           "icon": "sicon-format-text-alt",
           "type": "string",
-          "label": "توقيع (مثلاً: فريق المتجر)",
+          "label": "سطر ثانٍ / توقيع",
           "format": "text",
           "required": false,
           "maxLength": 40,
-          "value": "",
+          "value": "مع تحيات فريق المتجر 💛",
           "placeholder": "",
           "multilanguage": true
         },
@@ -3801,7 +3843,8 @@
           "format": "switch",
           "label": "أظهرها قبل الموسم أيضاً",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "overlay_seconds",
@@ -3821,7 +3864,8 @@
           "format": "switch",
           "label": "🧠 لا تظهر مرة ثانية بعد إغلاقها في نفس الموسم",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "closable",
@@ -3830,7 +3874,8 @@
           "format": "switch",
           "label": "زر إغلاق",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "height",
@@ -3844,14 +3889,24 @@
           "maximum": 400
         },
         {
+          "id": "custom_palette",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 ألوان مخصصة ثابتة بدل ألوان كل موسم التلقائية",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "color1",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون الموسم الأساسي (فارغ = تلقائي)",
+          "label": "اللون الأساسي (مع الألوان المخصصة)",
           "required": false,
-          "value": ""
+          "value": "#3b1f5c"
         },
         {
           "id": "color2",
@@ -3859,9 +3914,9 @@
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون الموسم الذهبي",
+          "label": "اللون الذهبي (مع الألوان المخصصة)",
           "required": false,
-          "value": ""
+          "value": "#d4af37"
         },
         {
           "id": "color3",
@@ -3869,9 +3924,9 @@
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون النص",
+          "label": "لون النص (مع الألوان المخصصة)",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "override",
@@ -3987,16 +4042,6 @@
           "maximum": 45
         },
         {
-          "id": "preview_date",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🧪 جرّب تاريخاً (داخل المحرر فقط)",
-          "required": false,
-          "value": ""
-        },
-        {
           "id": "pay_day",
           "icon": "sicon-hashtag",
           "type": "number",
@@ -4041,13 +4086,14 @@
         },
         {
           "id": "school_date",
-          "icon": "sicon-calendar-time",
+          "icon": "sicon-format-text-alt",
           "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🎒 تاريخ أول يوم دراسي",
+          "label": "🎒 تاريخ أول يوم دراسي بصيغة 2027-08-22 (اتركه فارغاً للتقدير التلقائي)",
+          "format": "text",
           "required": false,
-          "value": ""
+          "maxLength": 10,
+          "value": "",
+          "placeholder": "2027-08-22"
         },
         {
           "id": "wf_days",
@@ -4067,7 +4113,8 @@
           "format": "switch",
           "label": "🗓️ رمضان",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_eid_fitr",
@@ -4076,7 +4123,8 @@
           "format": "switch",
           "label": "🗓️ عيد الفطر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_hajj",
@@ -4085,7 +4133,8 @@
           "format": "switch",
           "label": "🗓️ عشر ذي الحجة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_arafah",
@@ -4094,7 +4143,8 @@
           "format": "switch",
           "label": "🗓️ يوم عرفة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_eid_adha",
@@ -4103,7 +4153,8 @@
           "format": "switch",
           "label": "🗓️ عيد الأضحى",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_hijri_new_year",
@@ -4112,7 +4163,8 @@
           "format": "switch",
           "label": "🗓️ رأس السنة الهجرية",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_founding",
@@ -4121,7 +4173,8 @@
           "format": "switch",
           "label": "🗓️ يوم التأسيس",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_national",
@@ -4130,7 +4183,8 @@
           "format": "switch",
           "label": "🗓️ اليوم الوطني",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_white_friday",
@@ -4139,7 +4193,8 @@
           "format": "switch",
           "label": "🗓️ الجمعة البيضاء",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_payday",
@@ -4148,7 +4203,8 @@
           "format": "switch",
           "label": "🗓️ موسم الرواتب",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_citizen",
@@ -4157,7 +4213,8 @@
           "format": "switch",
           "label": "🗓️ حساب المواطن",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_mothers",
@@ -4166,7 +4223,8 @@
           "format": "switch",
           "label": "🗓️ يوم الأم",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_back_to_school",
@@ -4175,7 +4233,8 @@
           "format": "switch",
           "label": "🗓️ العودة للمدارس",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "o_summer",
@@ -4184,7 +4243,8 @@
           "format": "switch",
           "label": "🗓️ الصيف",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "o_winter",
@@ -4193,7 +4253,8 @@
           "format": "switch",
           "label": "🗓️ الشتاء",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_theme",
@@ -4248,14 +4309,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -4265,7 +4336,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -4275,7 +4346,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -4285,7 +4356,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -4295,7 +4366,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -4579,7 +4650,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -4688,7 +4760,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -4697,7 +4770,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -4706,27 +4780,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -4746,7 +4801,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "b7effe11-55fd-5047-a644-0c2b177f0051",
@@ -4827,9 +4883,10 @@
           "icon": "sicon-toggle-off",
           "type": "boolean",
           "format": "switch",
-          "label": "أظهر رسالة منتصف الشهر أيضاً",
+          "label": "أظهر العنصر طوال الشهر (رسالة منتصف الشهر بين الرواتب)",
           "required": false,
-          "value": false
+          "value": true,
+          "selected": true
         },
         {
           "id": "citizen",
@@ -4838,18 +4895,19 @@
           "format": "switch",
           "label": "🏦 رسالة يوم حساب المواطن (10 من كل شهر)",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "before_title",
           "icon": "sicon-format-text-alt",
           "type": "string",
-          "label": "عنوان قبل الراتب (فارغ = ذكي)",
+          "label": "عنوان قبل الراتب (اتركه فارغاً ليعرض «باقي X أيام على الراتب» تلقائياً)",
           "format": "text",
           "required": false,
           "maxLength": 60,
           "value": "",
-          "placeholder": "",
+          "placeholder": "باقي 3 أيام على الراتب",
           "multilanguage": true
         },
         {
@@ -4860,7 +4918,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 160,
-          "value": "",
+          "value": "عبّ سلتك من الحين، وأول ما ينزل الراتب كمّل طلبك",
           "placeholder": "",
           "multilanguage": true
         },
@@ -4872,7 +4930,7 @@
           "format": "text",
           "required": false,
           "maxLength": 60,
-          "value": "",
+          "value": "نزل الراتب 🎉",
           "placeholder": "",
           "multilanguage": true
         },
@@ -4884,7 +4942,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 160,
-          "value": "",
+          "value": "وقت تدلّل نفسك، والعروض بانتظارك",
           "placeholder": "",
           "multilanguage": true
         },
@@ -4896,7 +4954,7 @@
           "format": "text",
           "required": false,
           "maxLength": 60,
-          "value": "",
+          "value": "اختيارات تناسب منتصف الشهر",
           "placeholder": "",
           "multilanguage": true
         },
@@ -4908,7 +4966,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 160,
-          "value": "",
+          "value": "أسعار تريحك لين الراتب",
           "placeholder": "",
           "multilanguage": true
         },
@@ -4920,7 +4978,7 @@
           "format": "text",
           "required": false,
           "maxLength": 60,
-          "value": "",
+          "value": "نزل حساب المواطن",
           "placeholder": "",
           "multilanguage": true
         },
@@ -4932,7 +4990,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 160,
-          "value": "",
+          "value": "اختيارات ذكية تناسب ميزانيتك",
           "placeholder": "",
           "multilanguage": true
         },
@@ -4943,7 +5001,8 @@
           "format": "switch",
           "label": "دائرة العد",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "show_date",
@@ -4952,7 +5011,8 @@
           "format": "switch",
           "label": "إظهار موعد الراتب",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "show_products",
@@ -4961,18 +5021,19 @@
           "format": "switch",
           "label": "منتجات مقترحة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "button",
           "icon": "sicon-format-text-alt",
           "type": "string",
-          "label": "نص الزر",
+          "label": "نص الزر (اتركه فارغاً ليتغيّر حسب المرحلة)",
           "format": "text",
           "required": false,
           "maxLength": 30,
           "value": "",
-          "placeholder": "",
+          "placeholder": "عبّ سلتك",
           "multilanguage": true
         },
         {
@@ -4983,7 +5044,7 @@
           "label": "الرابط",
           "required": false,
           "value": "",
-          "placeholder": "https://"
+          "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
         },
         {
           "id": "color1",
@@ -5004,16 +5065,6 @@
           "label": "لون التمييز",
           "required": false,
           "value": "#3ddc97"
-        },
-        {
-          "id": "preview_date",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🧪 جرّب تاريخاً (داخل المحرر فقط)",
-          "required": false,
-          "value": ""
         },
         {
           "id": "products",
@@ -5132,14 +5183,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -5149,7 +5210,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -5159,7 +5220,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -5169,7 +5230,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -5179,7 +5240,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -5463,7 +5524,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -5572,7 +5634,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -5581,7 +5644,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -5590,27 +5654,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -5630,7 +5675,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "7507ae4b-fcd8-529e-a24d-99f4ea2dacb5",

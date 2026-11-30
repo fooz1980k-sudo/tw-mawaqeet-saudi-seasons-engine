@@ -37,7 +37,7 @@ export default class MawaqeetHero extends Smart {
     const ov = list<R>(c.overrides).find((o) => opt(o.occasion) === id && (opt(o.phase, 'any') === 'any' || opt(o.phase) === ph));
     let title = (ov && L(ov.title)) || (cp ? cp[ph][en ? 2 : 0] : L(c.fallback_title)); const sub = (ov && L(ov.subtitle)) || (cp ? cp[ph][en ? 3 : 1] : L(c.fallback_text));
     if (cur.phase === 'last' && bool(c.last_days, true) && !ov) title = t(`آخر أيام ${meta!.ar}`, `Last days of ${meta!.en}`);
-    const pal = bool(c.store_colors) || !meta ? ['var(--A)', '#fff', '#fff'] : [String(c.color1 || meta.pal[0]), String(c.color2 || meta.pal[1]), String(c.color3 || meta.pal[2])];
+    const pal = bool(c.store_colors) || !meta ? ['var(--A)', '#fff', '#fff'] : bool(c.custom_palette) ? [String(c.color1 || meta.pal[0]), String(c.color2 || meta.pal[1]), String(c.color3 || meta.pal[2])] : meta.pal;
     const chips: string[] = [];
     if (meta && bool(c.chip_occ, true)) chips.push(`${meta.emoji} ${meta[en ? 'en' : 'ar']}`);
     if (cur.phase === 'soon' && bool(c.chip_left, true)) chips.push(t(`باقي ${cur.left} ${cur.left > 10 ? 'يوم' : 'أيام'}`, `${cur.left} days to go`));

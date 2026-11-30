@@ -1,4 +1,4 @@
-import { LitElement as U, nothing as S, html as c, css as F, svg as k } from "lit";
+import { LitElement as U, nothing as S, html as l, css as F, svg as k } from "lit";
 import { property as J, state as K } from "lit/decorators.js";
 const $ = () => window.salla ?? window.Salla, X = async () => {
   var a, t;
@@ -9,8 +9,8 @@ const $ = () => window.salla ?? window.Salla, X = async () => {
 }, P = () => {
   var a, t, r, n, e;
   try {
-    const o = ((t = (a = $()) == null ? void 0 : a.lang) == null ? void 0 : t.locale) ?? ((e = (n = (r = $()) == null ? void 0 : r.config) == null ? void 0 : n.get) == null ? void 0 : e.call(n, "user.language_code"));
-    if (typeof o == "string" && o) return o.slice(0, 2);
+    const s = ((t = (a = $()) == null ? void 0 : a.lang) == null ? void 0 : t.locale) ?? ((e = (n = (r = $()) == null ? void 0 : r.config) == null ? void 0 : n.get) == null ? void 0 : e.call(n, "user.language_code"));
+    if (typeof s == "string" && s) return s.slice(0, 2);
   } catch {
   }
   return (document.documentElement.lang || "ar").slice(0, 2);
@@ -34,10 +34,10 @@ const $ = () => window.salla ?? window.Salla, X = async () => {
 }, x = (a, t = "") => {
   const r = Array.isArray(a) ? a[0] : a, n = typeof r == "object" && r ? r.value : r;
   return n == null || n === "" ? t : String(n);
-}, g = (a, t = 0) => {
+}, h = (a, t = 0) => {
   const r = Number(a);
   return a === "" || a == null || !Number.isFinite(r) ? t : r;
-}, m = (a, t = !1) => a == null || a === "" ? t : a === !0 || a === "true" || a === 1 || a === "1", Q = (a) => Array.isArray(a) ? a : [], G = (a) => {
+}, g = (a, t = !1) => a == null || a === "" ? t : a === !0 || a === "true" || a === 1 || a === "1", Q = (a) => Array.isArray(a) ? a : [], G = (a) => {
   var t, r;
   try {
     const n = (r = (t = $()) == null ? void 0 : t.money) == null ? void 0 : r.call(t, a);
@@ -47,10 +47,10 @@ const $ = () => window.salla ?? window.Salla, X = async () => {
   return `${Math.round(a * 100) / 100} ${b("ر.س", "SAR")}`;
 };
 async function V(a, t = 1, r) {
-  var n, e, o;
+  var n, e, s;
   await X();
   try {
-    return await ((o = (e = (n = $()) == null ? void 0 : n.cart) == null ? void 0 : e.addItem) == null ? void 0 : o.call(e, r ? { id: a, quantity: t, notes: r } : { id: a, quantity: t })), !0;
+    return await ((s = (e = (n = $()) == null ? void 0 : n.cart) == null ? void 0 : e.addItem) == null ? void 0 : s.call(e, r ? { id: a, quantity: t, notes: r } : { id: a, quantity: t })), !0;
   } catch {
     return !1;
   }
@@ -82,7 +82,7 @@ function at(a) {
   } catch {
   }
 }
-function N(a) {
+function I(a) {
   const t = H();
   return a(t), at(t), t;
 }
@@ -92,11 +92,11 @@ function rt() {
     a = !sessionStorage.getItem(z), sessionStorage.setItem(z, "1");
   } catch {
   }
-  return a ? N((t) => {
+  return a ? I((t) => {
     t.visits += 1, t.last = Date.now();
   }) : H();
 }
-const C = (a, t = 1) => N((r) => {
+const C = (a, t = 1) => I((r) => {
   r.seen[a.id] = (r.seen[a.id] || 0) + t, r.prices = [...r.prices.slice(-29), a.price], a.category && (r.tags[a.category] = (r.tags[a.category] || 0) + t);
 });
 let B = !1;
@@ -104,7 +104,7 @@ function et() {
   B || (B = !0, tt("cart::item.added", (a) => {
     var r;
     const t = Number(((r = a == null ? void 0 : a.data) == null ? void 0 : r.product_id) ?? 0);
-    t && N((n) => {
+    t && I((n) => {
       n.carted.includes(t) || (n.carted = [...n.carted.slice(-40), t]);
     });
   }));
@@ -123,8 +123,8 @@ const nt = () => {
   return t && !isNaN(+t) ? t : /* @__PURE__ */ new Date();
 };
 var ot = Object.defineProperty, st = (a, t, r, n) => {
-  for (var e = void 0, o = a.length - 1, l; o >= 0; o--)
-    (l = a[o]) && (e = l(t, r, e) || e);
+  for (var e = void 0, s = a.length - 1, c; s >= 0; s--)
+    (c = a[s]) && (e = c(t, r, e) || e);
   return e && ot(t, r, e), e;
 };
 const ct = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, L = /* @__PURE__ */ new Set();
@@ -135,7 +135,7 @@ function lt(a) {
   const r = document.createElement("link");
   return r.rel = "stylesheet", r.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(t)}:wght@400;500;700;800&display=swap`, document.head.appendChild(r), t;
 }
-const dt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, pt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], I = class I extends U {
+const dt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, pt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], N = class N extends U {
   get c() {
     return this.config ?? {};
   }
@@ -156,20 +156,18 @@ const dt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
     var t;
     super.disconnectedCallback(), (t = this.io) == null || t.disconnect();
   }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   hiddenNow() {
-    const t = this.c, r = Date.now(), n = Date.parse(String(t.s_from || "")), e = Date.parse(String(t.s_to || ""));
-    if (Number.isFinite(n) && r < n || Number.isFinite(e) && r > e) return !0;
-    const o = nt();
-    return !!(m(t.s_hide_mobile) && o === "mobile" || m(t.s_hide_desktop) && o !== "mobile");
+    const t = this.c, r = nt();
+    return !!(g(t.s_hide_mobile) && r === "mobile" || g(t.s_hide_desktop) && r !== "mobile");
   }
   vars(t = "") {
-    const r = this.c, n = [], e = (l, s) => {
-      s !== "" && s != null && n.push(`${l}:${s}`);
+    const r = this.c, n = [], e = (c, o) => {
+      o !== "" && o != null && n.push(`${c}:${o}`);
     };
-    e("--a", r.s_accent || ""), e("--a2", r.s_accent2 || ""), e("--bgc", r.s_bg || ""), e("--fgc", r.s_text || ""), e("--cardc", r.s_card || ""), e("--r", `${g(r.s_radius, 22)}px`), e("--gap", `${g(r.s_gap, 18)}px`), e("--ts", `${g(r.s_title_size, 38)}px`), e("--fs", `${g(r.s_text_size, 16)}px`), e("--pt", `${g(r.s_pad_top, 56)}px`), e("--pb", `${g(r.s_pad_bottom, 56)}px`), e("--maxw", dt[x(r.s_width, "normal")] ?? "1240px"), e("--sh", pt[Math.max(0, Math.min(5, g(r.s_shadow, 2)))]), e("--ms", `${g(r.s_anim_ms, 700)}ms`), e("--ov", String(g(r.s_overlay, 45) / 100)), r.s_bg_image && e("--bgimg", `url("${String(r.s_bg_image)}")`);
-    const o = lt(x(r.s_font, "inherit"));
-    return o && e("font-family", `'${o}', inherit`), n.join(";") + (t ? ";" + t : "");
+    g(r.s_custom_colors) && (e("--a", r.s_accent || ""), e("--a2", r.s_accent2 || ""), e("--bgc", r.s_bg || ""), e("--fgc", r.s_text || ""), e("--cardc", r.s_card || "")), e("--r", `${h(r.s_radius, 22)}px`), e("--gap", `${h(r.s_gap, 18)}px`), e("--ts", `${h(r.s_title_size, 38)}px`), e("--fs", `${h(r.s_text_size, 16)}px`), e("--pt", `${h(r.s_pad_top, 56)}px`), e("--pb", `${h(r.s_pad_bottom, 56)}px`), e("--maxw", dt[x(r.s_width, "normal")] ?? "1240px"), e("--sh", pt[Math.max(0, Math.min(5, h(r.s_shadow, 2)))]), e("--ms", `${h(r.s_anim_ms, 700)}ms`), e("--ov", String(h(r.s_overlay, 45) / 100)), r.s_bg_image && e("--bgimg", `url("${String(r.s_bg_image)}")`);
+    const s = lt(x(r.s_font, "inherit"));
+    return s && e("font-family", `'${s}', inherit`), n.join(";") + (t ? ";" + t : "");
   }
   cls() {
     const t = this.c;
@@ -180,40 +178,40 @@ const dt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
       `an-${x(t.s_anim, "rise")}`,
       `pt-${x(t.s_pattern, "none")}`,
       `bs-${x(t.s_btn_style, "pill")}`,
-      m(t.s_border) ? "bordered" : "",
-      m(t.s_stagger, !0) ? "stagger" : "",
+      g(t.s_border) ? "bordered" : "",
+      g(t.s_stagger, !0) ? "stagger" : "",
       t.s_bg_image ? "has-img" : ""
     ].join(" ");
   }
   /** Section shell with the optional eyebrow, title and subtitle the merchant set (defaults are smart, in both languages). */
-  shell(t, r = {}, n = "", e = "", o = !0) {
+  shell(t, r = {}, n = "", e = "", s = !0) {
     if (this.hiddenNow()) return S;
-    const l = this.c, s = w(l.eyebrow, r.eyebrow ?? ""), i = w(l.title, r.title ?? ""), d = w(l.subtitle, r.sub ?? ""), f = o && m(l.s_show_head, !0) && (s || i || d);
-    return c`<section class="${this.cls()} ${n}" style=${this.vars(e)} id=${String(l.s_anchor || "") || S}>
-      <div class="wrap">${f ? c`<header class="head">${s ? c`<span class="eyebrow">${s}</span>` : ""}${i ? c`<h2 class="title">${i}</h2>` : ""}${d ? c`<p class="sub">${d}</p>` : ""}</header>` : ""}
+    const c = this.c, o = w(c.eyebrow, r.eyebrow ?? ""), i = w(c.title, r.title ?? ""), d = w(c.subtitle, r.sub ?? ""), p = s && g(c.s_show_head, !0) && (o || i || d);
+    return l`<section class="${this.cls()} ${n}" style=${this.vars(e)} id=${String(c.s_anchor || "") || S}>
+      <div class="wrap">${p ? l`<header class="head">${o ? l`<span class="eyebrow">${o}</span>` : ""}${i ? l`<h2 class="title">${i}</h2>` : ""}${d ? l`<p class="sub">${d}</p>` : ""}</header>` : ""}
       ${t}</div></section>`;
   }
   /** Setup hints for the merchant, shown only inside Salla's theme editor preview, never to shoppers. */
   hints(t) {
     const r = t.filter(Boolean);
-    return !r.length || !W() || !m(this.c.s_hints, !0) ? "" : c`<aside class="hints" role="note"><b>💡 ${b("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${r.map((n) => c`<li>${n}</li>`)}</ul></aside>`;
+    return !r.length || !W() || !g(this.c.s_hints, !0) ? "" : l`<aside class="hints" role="note"><b>💡 ${b("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${r.map((n) => l`<li>${n}</li>`)}</ul></aside>`;
   }
   card(t, r = {}) {
     var n;
-    return c`<article class="pc ${t.available ? "" : "oos"}">
-      <a class="ph" href=${t.url} @click=${() => C(t)}><img src=${t.image} alt=${t.name} loading="lazy" />${(n = r.badges) != null && n.length ? c`<span class="badges">${r.badges}</span>` : ""}</a>
+    return l`<article class="pc ${t.available ? "" : "oos"}">
+      <a class="ph" href=${t.url} @click=${() => C(t)}><img src=${t.image} alt=${t.name} loading="lazy" />${(n = r.badges) != null && n.length ? l`<span class="badges">${r.badges}</span>` : ""}</a>
       <div class="pb"><a class="pn" href=${t.url} @click=${() => C(t)}>${t.name}</a>
-        <div class="pr"><b>${G(t.price)}</b>${t.regular > t.price ? c`<s>${G(t.regular)}</s>` : ""}</div>
-        ${r.rating !== !1 && t.rating > 0 ? c`<div class="rt">★ ${t.rating.toFixed(1)}${t.ratingCount ? c` <small>(${t.ratingCount})</small>` : ""}</div>` : ""}
+        <div class="pr"><b>${G(t.price)}</b>${t.regular > t.price ? l`<s>${G(t.regular)}</s>` : ""}</div>
+        ${r.rating !== !1 && t.rating > 0 ? l`<div class="rt">★ ${t.rating.toFixed(1)}${t.ratingCount ? l` <small>(${t.ratingCount})</small>` : ""}</div>` : ""}
         ${r.extra ?? ""}
-        ${r.quick !== !1 ? c`<button class="btn sm" ?disabled=${!t.available} @click=${() => this.add(t)}>${t.available ? b("أضف للسلة", "Add to cart") : b("نفدت الكمية", "Sold out")}</button>` : ""}
+        ${r.quick !== !1 ? l`<button class="btn sm" ?disabled=${!t.available} @click=${() => this.add(t)}>${t.available ? b("أضف للسلة", "Add to cart") : b("نفدت الكمية", "Sold out")}</button>` : ""}
       </div></article>`;
   }
   async add(t, r = 1, n) {
     C(t, 3), await V(t.id, r, n) ? Z(b("تمت الإضافة للسلة", "Added to cart")) : location.href = t.url;
   }
 };
-I.base = F`
+N.base = F`
   :host { display: block; font-family: inherit; direction: inherit;
     --A: var(--a, var(--color-primary, #b88a44)); --A2: var(--a2, color-mix(in srgb, var(--A) 55%, #000)); --BG: var(--bgc, transparent); --FG: var(--fgc, inherit); --CARD: var(--cardc, #fff); --LINE: color-mix(in srgb, currentColor 14%, transparent); }
   :host([hidden]) { display: none; }
@@ -229,6 +227,8 @@ I.base = F`
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }
@@ -283,7 +283,7 @@ I.base = F`
   .stagger .wrap > *:nth-child(2) { transition-delay: .08s; } .stagger .wrap > *:nth-child(3) { transition-delay: .16s; } .stagger .wrap > *:nth-child(4) { transition-delay: .24s; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } :host .sec .wrap > * { opacity: 1 !important; transform: none !important; filter: none !important; } }
   `;
-let A = I;
+let A = N;
 st([
   J({ type: Object })
 ], A.prototype, "config");
@@ -303,53 +303,53 @@ const _ = {
   back_to_school: { ar: "العودة للمدارس", en: "Back to school", emoji: "🎒", pal: ["#1e2f6b", "#ffcc33", "#eef2ff"], pri: 6 },
   summer: { ar: "الصيف", en: "Summer", emoji: "☀️", pal: ["#0f4c5c", "#ffb703", "#fff8e6"], pri: 1 },
   winter: { ar: "الشتاء", en: "Winter", emoji: "❄️", pal: ["#1b263b", "#9ad1ff", "#eef6ff"], pri: 1 }
-}, j = 864e5, h = (a, t, r) => new Date(a, t - 1, r, 0, 0, 0), v = (a, t) => new Date(a.getFullYear(), a.getMonth(), a.getDate() + t);
-let R = null;
+}, j = 864e5, u = (a, t, r) => new Date(a, t - 1, r, 0, 0, 0), v = (a, t) => new Date(a.getFullYear(), a.getMonth(), a.getDate() + t);
+let O = null;
 function ft(a) {
   try {
-    R ?? (R = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric" }));
-    const t = Object.fromEntries(R.formatToParts(a).map((r) => [r.type, r.value]));
+    O ?? (O = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric" }));
+    const t = Object.fromEntries(O.formatToParts(a).map((r) => [r.type, r.value]));
     return { y: parseInt(t.year), m: parseInt(t.month), d: parseInt(t.day) };
   } catch {
     return { y: 0, m: 0, d: 0 };
   }
 }
-const gt = (a, t = !1) => {
+const ht = (a, t = !1) => {
   try {
-    return new Intl.DateTimeFormat(t ? "en-u-ca-islamic-umalqura" : "ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(a);
+    return new Intl.DateTimeFormat(t ? "en-u-ca-islamic-umalqura" : "ar-SA-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(a);
   } catch {
     return "";
   }
-}, O = (a, t = !1) => new Intl.DateTimeFormat(t ? "en-GB" : "ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long" }).format(a);
-function ht(a, t, r, n) {
+}, R = (a, t = !1) => new Intl.DateTimeFormat(t ? "en-GB" : "ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long" }).format(a);
+function gt(a, t, r, n) {
   const e = [];
-  for (let o = 0; o <= n; o++) {
-    const l = v(r, o), s = ft(l);
-    s.m === a && s.d === t && (e.push(l), o += 300);
+  for (let s = 0; s <= n; s++) {
+    const c = v(r, s), o = ft(c);
+    o.m === a && o.d === t && (e.push(c), s += 300);
   }
   return e;
 }
 function ut(a) {
-  const t = h(a, 11, 30);
+  const t = u(a, 11, 30);
   for (; t.getDay() !== 5; ) t.setDate(t.getDate() - 1);
   return t;
 }
 function mt(a, t, r = 27, n = "before") {
-  const e = h(a, t, Math.min(r, new Date(a, t, 0).getDate()));
+  const e = u(a, t, Math.min(r, new Date(a, t, 0).getDate()));
   if (n !== "none") for (; e.getDay() === 5 || e.getDay() === 6; ) e.setDate(e.getDate() + (n === "before" ? -1 : 1));
   return e;
 }
 function bt(a, t = {}) {
-  const r = v(a, -40), n = 440, e = [], o = (i, d, f, p) => ht(d, f, r, n).forEach((y) => e.push({ id: i, start: y, end: v(y, p) }));
-  o("ramadan", 9, 1, 29), o("eid_fitr", 10, 1, 3), o("hajj", 12, 1, 7), o("arafah", 12, 9, 0), o("eid_adha", 12, 10, 3), o("hijri_new_year", 1, 1, 0);
+  const r = v(a, -40), n = 440, e = [], s = (i, d, p, f) => gt(d, p, r, n).forEach((y) => e.push({ id: i, start: y, end: v(y, f) }));
+  s("ramadan", 9, 1, 29), s("eid_fitr", 10, 1, 3), s("hajj", 12, 1, 7), s("arafah", 12, 9, 0), s("eid_adha", 12, 10, 3), s("hijri_new_year", 1, 1, 0);
   for (const i of [a.getFullYear() - 1, a.getFullYear(), a.getFullYear() + 1]) {
-    e.push({ id: "founding", start: h(i, 2, 22), end: h(i, 2, 22) }), e.push({ id: "national", start: h(i, 9, 23), end: h(i, 9, 23) }), e.push({ id: "mothers", start: h(i, 3, 21), end: h(i, 3, 21) });
+    e.push({ id: "founding", start: u(i, 2, 22), end: u(i, 2, 22) }), e.push({ id: "national", start: u(i, 9, 23), end: u(i, 9, 23) }), e.push({ id: "mothers", start: u(i, 3, 21), end: u(i, 3, 21) });
     const d = ut(i);
-    e.push({ id: "white_friday", start: v(d, -(t.whiteFridayDays ?? 7)), end: v(d, 3) }), e.push({ id: "summer", start: h(i, 6, 15), end: h(i, 8, 31) }), e.push({ id: "winter", start: h(i, 12, 1), end: h(i + 1, 2, 28) });
-    for (let f = 1; f <= 12; f++) {
-      const p = mt(i, f, t.payDay ?? 27, t.payShift ?? "before");
-      e.push({ id: "payday", start: p, end: v(p, 3) });
-      const y = h(i, f, 10);
+    e.push({ id: "white_friday", start: v(d, -(t.whiteFridayDays ?? 7)), end: v(d, 3) }), e.push({ id: "summer", start: u(i, 6, 15), end: u(i, 8, 31) }), e.push({ id: "winter", start: u(i, 12, 1), end: u(i + 1, 2, 28) });
+    for (let p = 1; p <= 12; p++) {
+      const f = mt(i, p, t.payDay ?? 27, t.payShift ?? "before");
+      e.push({ id: "payday", start: f, end: v(f, 3) });
+      const y = u(i, p, 10);
       e.push({ id: "citizen", start: y, end: v(y, 1) });
     }
   }
@@ -358,23 +358,23 @@ function bt(a, t = {}) {
     isNaN(+i) || e.push({ id: "back_to_school", start: v(i, -14), end: i });
   }
   for (const i of e.filter((d) => d.id === "ramadan")) {
-    const d = e.find((f) => f.id === "eid_fitr" && +f.start > +i.start && +f.start - +i.start < 32 * j);
+    const d = e.find((p) => p.id === "eid_fitr" && +p.start > +i.start && +p.start - +i.start < 32 * j);
     d && (i.end = v(d.start, -1));
   }
-  const l = +r, s = +r + n * j;
-  return e.filter((i) => +i.end >= l && +i.start <= s).sort((i, d) => +i.start - +d.start);
+  const c = +r, o = +r + n * j;
+  return e.filter((i) => +i.end >= c && +i.start <= o).sort((i, d) => +i.start - +d.start);
 }
 const T = (a) => +a + j - 1;
 function xt(a, t, r = {}) {
-  const n = bt(a, r).filter((s) => !t || t.includes(s.id)), e = +a, o = n.filter((s) => e >= +s.start && e <= T(s.end)).sort((s, i) => _[i.id].pri - _[s.id].pri), l = n.filter((s) => +s.start > e);
+  const n = bt(a, r).filter((o) => !t || t.includes(o.id)), e = +a, s = n.filter((o) => e >= +o.start && e <= T(o.end)).sort((o, i) => _[i.id].pri - _[o.id].pri), c = n.filter((o) => +o.start > e);
   return {
-    active: o,
-    next: l,
-    phase: (s) => e < +s.start ? "soon" : T(s.end) - e < 2 * j && +s.end > +s.start ? "last" : "on",
-    dayOf: (s) => Math.floor((e - +s.start) / j) + 1
+    active: s,
+    next: c,
+    phase: (o) => e < +o.start ? "soon" : T(o.end) - e < 2 * j && +o.end > +o.start ? "last" : "on",
+    dayOf: (o) => Math.floor((e - +o.start) / j) + 1
   };
 }
-const yt = ["ramadan", "eid_fitr", "hajj", "arafah", "eid_adha", "hijri_new_year", "founding", "national", "white_friday", "payday", "citizen", "mothers", "back_to_school", "summer", "winter"], vt = ["citizen", "summer", "winter", "hijri_new_year"], wt = (a) => yt.filter((t) => m(a[`o_${t}`], !vt.includes(t))), $t = (a) => ({ payDay: g(a.pay_day, 27), payShift: x(a.pay_shift, "before"), school: String(a.school_date || "").slice(0, 10), whiteFridayDays: g(a.wf_days, 7) }), _t = (a) => {
+const yt = ["ramadan", "eid_fitr", "hajj", "arafah", "eid_adha", "hijri_new_year", "founding", "national", "white_friday", "payday", "citizen", "mothers", "back_to_school", "summer", "winter"], vt = ["citizen", "summer", "winter", "hijri_new_year"], wt = (a) => yt.filter((t) => g(a[`o_${t}`], !vt.includes(t))), $t = (a) => ({ payDay: h(a.pay_day, 27), payShift: x(a.pay_shift, "before"), school: String(a.school_date || "").slice(0, 10), whiteFridayDays: h(a.wf_days, 7) }), _t = (a) => {
   const t = String(a.preview_date || "").slice(0, 10);
   if (t && (W() || window.__twDemo)) {
     const r = /* @__PURE__ */ new Date(t + "T12:00:00");
@@ -384,20 +384,20 @@ const yt = ["ramadan", "eid_fitr", "hajj", "arafah", "eid_adha", "hijri_new_year
 };
 function kt(a, t = "deco") {
   const r = "var(--o2, #d9b25f)";
-  return a === "ramadan" || a === "hajj" || a === "arafah" || a === "hijri_new_year" ? c`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true">${[40, 110, 300, 360].map((n, e) => k`<g transform=${`translate(${n} 0)`} class="sw" style=${`animation-delay:${e * 0.4}s`}><line x1="0" y1="0" x2="0" y2=${50 + e * 18} stroke=${r} stroke-width="1.5"/><g transform=${`translate(0 ${50 + e * 18})`}><path d="M-12 0h24l-4 8h-16z" fill=${r}/><rect x="-10" y="8" width="20" height="30" rx="6" fill=${r} opacity=".9"/><rect x="-6" y="12" width="12" height="22" rx="4" fill="#fff6d8" opacity=".85"/><path d="M-10 38h20l-4 6h-12z" fill=${r}/></g></g>`)}
-      <path d="M215 40a38 38 0 1 0 30 62 32 32 0 1 1-30-62z" fill=${r}/><circle cx="262" cy="52" r="3" fill=${r}/><circle cx="180" cy="30" r="2" fill=${r}/></svg>` : a === "eid_fitr" || a === "eid_adha" || a === "mothers" ? c`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true">${Array.from({ length: 14 }, (n, e) => k`<path class="tw" style=${`animation-delay:${e % 5 * 0.3}s`} transform=${`translate(${e * 53 % 390} ${e * 37 % 200}) scale(${0.5 + e % 3 * 0.3})`} d="M0-10l2.6 7.4L10 0l-7.4 2.6L0 10l-2.6-7.4L-10 0l7.4-2.6z" fill=${r}/>`)}
-      ${[60, 330].map((n, e) => k`<g class="sw" style=${`animation-delay:${e}s`}><line x1=${n} y1="0" x2=${n} y2="70" stroke=${r}/><circle cx=${n} cy="86" r="16" fill=${e ? "#f28fad" : r}/></g>`)}</svg>` : a === "national" || a === "founding" ? c`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true"><path d="M0 0h400v14c-30 10-50 10-80 0s-50-10-80 0-50 10-80 0-50-10-80 0-50 10-80 0z" fill=${a === "national" ? "#0b6b43" : "#7a4a22"}/>
-      ${Array.from({ length: 9 }, (n, e) => k`<path class="sw" style=${`animation-delay:${e * 0.2}s`} transform=${`translate(${20 + e * 45} 14)`} d="M0 0h26l-13 22z" fill=${e % 2 ? a === "national" ? "#fff" : "#c8a165" : a === "national" ? "#0b6b43" : "#4a2c17"}/>`)}</svg>` : a === "white_friday" || a === "payday" || a === "citizen" ? c`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true">${Array.from({ length: 10 }, (n, e) => k`<g class="fall" style=${`animation-delay:${e * 0.5}s;transform-origin:${30 + e * 38}px 0`}><rect x=${20 + e * 38} y=${10 + e % 4 * 30} width="26" height="16" rx="4" fill=${e % 2 ? r : "currentColor"} opacity=".7" transform=${`rotate(${e % 5 * 12 - 24} ${30 + e * 38} ${18 + e % 4 * 30})`}/></g>`)}</svg>` : c``;
+  return a === "ramadan" || a === "hajj" || a === "arafah" || a === "hijri_new_year" ? l`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true">${[40, 110, 300, 360].map((n, e) => k`<g transform=${`translate(${n} 0)`} class="sw" style=${`animation-delay:${e * 0.4}s`}><line x1="0" y1="0" x2="0" y2=${50 + e * 18} stroke=${r} stroke-width="1.5"/><g transform=${`translate(0 ${50 + e * 18})`}><path d="M-12 0h24l-4 8h-16z" fill=${r}/><rect x="-10" y="8" width="20" height="30" rx="6" fill=${r} opacity=".9"/><rect x="-6" y="12" width="12" height="22" rx="4" fill="#fff6d8" opacity=".85"/><path d="M-10 38h20l-4 6h-12z" fill=${r}/></g></g>`)}
+      <path d="M215 40a38 38 0 1 0 30 62 32 32 0 1 1-30-62z" fill=${r}/><circle cx="262" cy="52" r="3" fill=${r}/><circle cx="180" cy="30" r="2" fill=${r}/></svg>` : a === "eid_fitr" || a === "eid_adha" || a === "mothers" ? l`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true">${Array.from({ length: 14 }, (n, e) => k`<path class="tw" style=${`animation-delay:${e % 5 * 0.3}s`} transform=${`translate(${e * 53 % 390} ${e * 37 % 200}) scale(${0.5 + e % 3 * 0.3})`} d="M0-10l2.6 7.4L10 0l-7.4 2.6L0 10l-2.6-7.4L-10 0l7.4-2.6z" fill=${r}/>`)}
+      ${[60, 330].map((n, e) => k`<g class="sw" style=${`animation-delay:${e}s`}><line x1=${n} y1="0" x2=${n} y2="70" stroke=${r}/><circle cx=${n} cy="86" r="16" fill=${e ? "#f28fad" : r}/></g>`)}</svg>` : a === "national" || a === "founding" ? l`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true"><path d="M0 0h400v14c-30 10-50 10-80 0s-50-10-80 0-50 10-80 0-50-10-80 0-50 10-80 0z" fill=${a === "national" ? "#0b6b43" : "#7a4a22"}/>
+      ${Array.from({ length: 9 }, (n, e) => k`<path class="sw" style=${`animation-delay:${e * 0.2}s`} transform=${`translate(${20 + e * 45} 14)`} d="M0 0h26l-13 22z" fill=${e % 2 ? a === "national" ? "#fff" : "#c8a165" : a === "national" ? "#0b6b43" : "#4a2c17"}/>`)}</svg>` : a === "white_friday" || a === "payday" || a === "citizen" ? l`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true">${Array.from({ length: 10 }, (n, e) => k`<g class="fall" style=${`animation-delay:${e * 0.5}s;transform-origin:${30 + e * 38}px 0`}><rect x=${20 + e * 38} y=${10 + e % 4 * 30} width="26" height="16" rx="4" fill=${e % 2 ? r : "currentColor"} opacity=".7" transform=${`rotate(${e % 5 * 12 - 24} ${30 + e * 38} ${18 + e % 4 * 30})`}/></g>`)}</svg>` : l``;
 }
 const At = F`
-  .deco { position: absolute; inset: 0 0 auto 0; width: 100%; height: auto; max-height: 100%; pointer-events: none; z-index: 0; color: var(--o1); }
+  .deco { position: absolute; inset: 0 0 auto 0; width: 100%; height: auto; max-height: 100%; pointer-events: none; z-index: 0; color: var(--o1); opacity: .5; } @media (max-width: 760px) { .deco { opacity: .32; } }
   .sw { animation: sw 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: top center; } @keyframes sw { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
   .tw { animation: tw 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; } @keyframes tw { to { opacity: .25; } }
   .fall { animation: fl 6s linear infinite; } @keyframes fl { from { transform: translateY(-30px); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(220px); opacity: 0; } }
 `;
 var jt = Object.defineProperty, Dt = (a, t, r, n) => {
-  for (var e = void 0, o = a.length - 1, l; o >= 0; o--)
-    (l = a[o]) && (e = l(t, r, e) || e);
+  for (var e = void 0, s = a.length - 1, c; s >= 0; s--)
+    (c = a[s]) && (e = c(t, r, e) || e);
   return e && jt(t, r, e), e;
 };
 const E = class E extends A {
@@ -411,15 +411,15 @@ const E = class E extends A {
     super.disconnectedCallback(), clearInterval(this.tm);
   }
   render() {
-    const t = this.c, r = Y(), n = _t(t), e = Math.abs(+n - Date.now()) < 864e5 ? new Date(this.tick) : n, o = x(t.target, "next"), l = xt(n, o === "next" ? wt(t) : [o], $t(t)), s = l.next.find((u) => _[u.id].pri >= g(t.min_priority, 3)) ?? l.next[0];
-    if (!s) return S;
-    const i = _[s.id], d = Math.max(0, Math.floor((+s.start - +e) / 1e3)), f = [[Math.floor(d / 86400), b("يوم", "days")], [Math.floor(d % 86400 / 3600), b("ساعة", "hrs")], [Math.floor(d % 3600 / 60), b("دقيقة", "min")], [d % 60, b("ثانية", "sec")]], p = Q(t.messages).find((u) => x(u.occasion) === s.id), y = m(t.store_colors) ? ["var(--A)", "#fff", "#fff"] : [String(t.color1 || i.pal[0]), String(t.color2 || i.pal[1]), String(t.color3 || i.pal[2])];
-    return this.shell(c`<div class="box" style=${`--o1:${y[0]};--o2:${y[1]};--o3:${y[2]}`}>${m(t.decor, !0) ? kt(s.id) : ""}<div class="in">
-      <span class="em">${i.emoji}</span><h3>${p && w(p.title) || b(`باقي على ${i.ar}`, `Countdown to ${i.en}`)}</h3>
-      ${m(t.show_date, !0) ? c`<div class="date">${O(s.start, r)} · ${gt(s.start, r)}</div>` : ""}
-      <div class="cd">${f.slice(0, m(t.show_seconds, !0) ? 4 : 3).map(([u, q]) => c`<div class="u"><b>${String(u).padStart(2, "0")}</b><small>${q}</small></div>`)}</div>
-      ${p && w(p.text) ? c`<p>${w(p.text)}</p>` : ""}${p && p.link || t.link ? c`<a class="btn" href=${String(p && p.link || t.link)}>${p && w(p.button) || w(t.button, b("جهّز نفسك الآن", "Get ready now"))}</a>` : ""}
-      ${m(t.show_next, !0) ? c`<div class="nx">${l.next.filter((u) => u !== s && _[u.id].pri >= g(t.min_priority, 3)).slice(0, g(t.next_count, 3)).map((u) => c`<span>${_[u.id].emoji} ${_[u.id][r ? "en" : "ar"]} · ${O(u.start, r)}</span>`)}</div>` : ""}
+    const t = this.c, r = Y(), n = _t(t), e = Math.abs(+n - Date.now()) < 864e5 ? new Date(this.tick) : n, s = x(t.target, "next"), c = xt(n, s === "next" ? wt(t) : [s], $t(t)), o = c.next.find((m) => _[m.id].pri >= h(t.min_priority, 3)) ?? c.next[0];
+    if (!o) return S;
+    const i = _[o.id], d = Math.max(0, Math.floor((+o.start - +e) / 1e3)), p = [[Math.floor(d / 86400), b("يوم", "days")], [Math.floor(d % 86400 / 3600), b("ساعة", "hrs")], [Math.floor(d % 3600 / 60), b("دقيقة", "min")], [d % 60, b("ثانية", "sec")]], f = Q(t.messages).find((m) => x(m.occasion) === o.id), y = g(t.store_colors) ? ["var(--A)", "#fff", "#fff"] : g(t.custom_palette) ? [String(t.color1 || i.pal[0]), String(t.color2 || i.pal[1]), String(t.color3 || i.pal[2])] : i.pal;
+    return this.shell(l`<div class="box" style=${`--o1:${y[0]};--o2:${y[1]};--o3:${y[2]}`}>${g(t.decor, !0) ? kt(o.id) : ""}<div class="in">
+      <span class="em">${i.emoji}</span><h3>${f && w(f.title) || b(`باقي على ${i.ar}`, `Countdown to ${i.en}`)}</h3>
+      ${g(t.show_date, !0) ? l`<div class="date">${R(o.start, r)} · ${ht(o.start, r)}</div>` : ""}
+      <div class="cd">${p.slice(0, g(t.show_seconds, !0) ? 4 : 3).map(([m, q]) => l`<div class="u"><b>${String(m).padStart(2, "0")}</b><small>${q}</small></div>`)}</div>
+      ${f && w(f.text) ? l`<p>${w(f.text)}</p>` : ""}<a class="btn" href=${String(f && f.link || t.link || "/")}>${f && w(f.button) || w(t.button, b("جهّز نفسك الآن", "Get ready now"))}</a>
+      ${g(t.show_next, !0) ? l`<div class="nx">${c.next.filter((m) => m !== o && _[m.id].pri >= h(t.min_priority, 3)).slice(0, h(t.next_count, 3)).map((m) => l`<span>${_[m.id].emoji} ${_[m.id][r ? "en" : "ar"]} · ${R(m.start, r)}</span>`)}</div>` : ""}
     </div></div>`, { title: "" });
   }
 };

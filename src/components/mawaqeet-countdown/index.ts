@@ -31,12 +31,12 @@ export default class MawaqeetCountdown extends Smart {
     const m = OCC[w.id]; const s = Math.max(0, Math.floor((+w.start - +real) / 1000));
     const u = [[Math.floor(s / 86400), t('يوم', 'days')], [Math.floor((s % 86400) / 3600), t('ساعة', 'hrs')], [Math.floor((s % 3600) / 60), t('دقيقة', 'min')], [s % 60, t('ثانية', 'sec')]] as [number, string][];
     const ov = list<R>(c.messages).find((x) => opt(x.occasion) === w.id);
-    const pal = bool(c.store_colors) ? ['var(--A)', '#fff', '#fff'] : [String(c.color1 || m.pal[0]), String(c.color2 || m.pal[1]), String(c.color3 || m.pal[2])];
+    const pal = bool(c.store_colors) ? ['var(--A)', '#fff', '#fff'] : bool(c.custom_palette) ? [String(c.color1 || m.pal[0]), String(c.color2 || m.pal[1]), String(c.color3 || m.pal[2])] : m.pal;
     return this.shell(html`<div class="box" style=${`--o1:${pal[0]};--o2:${pal[1]};--o3:${pal[2]}`}>${bool(c.decor, true) ? decor(w.id) : ''}<div class="in">
       <span class="em">${m.emoji}</span><h3>${(ov && L(ov.title)) || t(`باقي على ${m.ar}`, `Countdown to ${m.en}`)}</h3>
       ${bool(c.show_date, true) ? html`<div class="date">${gregLabel(w.start, en)} · ${hijriLabel(w.start, en)}</div>` : ''}
       <div class="cd">${u.slice(0, bool(c.show_seconds, true) ? 4 : 3).map(([v, l]) => html`<div class="u"><b>${String(v).padStart(2, '0')}</b><small>${l}</small></div>`)}</div>
-      ${ov && L(ov.text) ? html`<p>${L(ov.text)}</p>` : ''}${(ov && ov.link) || c.link ? html`<a class="btn" href=${String((ov && ov.link) || c.link)}>${(ov && L(ov.button)) || L(c.button, t('جهّز نفسك الآن', 'Get ready now'))}</a>` : ''}
+      ${ov && L(ov.text) ? html`<p>${L(ov.text)}</p>` : ''}<a class="btn" href=${String((ov && ov.link) || c.link || '/')}>${(ov && L(ov.button)) || L(c.button, t('جهّز نفسك الآن', 'Get ready now'))}</a>
       ${bool(c.show_next, true) ? html`<div class="nx">${d.next.filter((x) => x !== w && OCC[x.id].pri >= num(c.min_priority, 3)).slice(0, num(c.next_count, 3)).map((x) => html`<span>${OCC[x.id].emoji} ${OCC[x.id][en ? 'en' : 'ar']} · ${gregLabel(x.start, en)}</span>`)}</div>` : ''}
     </div></div>`, { title: '' });
   }

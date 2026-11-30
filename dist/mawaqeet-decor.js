@@ -1,12 +1,12 @@
-import { LitElement as q, nothing as _, html as d, css as N, svg as $ } from "lit";
-import { property as J, state as K } from "lit/decorators.js";
-const y = () => window.salla ?? window.Salla, X = async () => {
+import { LitElement as J, nothing as _, html as d, css as N, svg as $ } from "lit";
+import { property as K, state as X } from "lit/decorators.js";
+const y = () => window.salla ?? window.Salla, Q = async () => {
   var e, t;
   try {
     await ((t = (e = y()) == null ? void 0 : e.onReady) == null ? void 0 : t.call(e));
   } catch {
   }
-}, W = () => {
+}, H = () => {
   var e, t, a, n, r;
   try {
     const i = ((t = (e = y()) == null ? void 0 : e.lang) == null ? void 0 : t.locale) ?? ((r = (n = (a = y()) == null ? void 0 : a.config) == null ? void 0 : n.get) == null ? void 0 : r.call(n, "user.language_code"));
@@ -14,20 +14,20 @@ const y = () => window.salla ?? window.Salla, X = async () => {
   } catch {
   }
   return (document.documentElement.lang || "ar").slice(0, 2);
-}, H = () => W() === "en", x = (e, t) => H() ? t : e, v = (e, t = "") => {
+}, U = () => H() === "en", v = (e, t) => U() ? t : e, w = (e, t = "") => {
   if (e == null) return t;
   if (typeof e == "string") {
     const a = e.trim();
     if (a.startsWith("{") && a.endsWith("}"))
       try {
-        return v(JSON.parse(a), t);
+        return w(JSON.parse(a), t);
       } catch {
       }
     return a || t;
   }
   if (typeof e == "number" || typeof e == "boolean") return String(e);
   if (typeof e == "object") {
-    const a = e, n = a[W()] ?? a.ar ?? a.en ?? Object.values(a).find((r) => typeof r == "string" && r);
+    const a = e, n = a[H()] ?? a.ar ?? a.en ?? Object.values(a).find((r) => typeof r == "string" && r);
     return typeof n == "string" && n.trim() ? n : t;
   }
   return t;
@@ -37,46 +37,46 @@ const y = () => window.salla ?? window.Salla, X = async () => {
 }, f = (e, t = 0) => {
   const a = Number(e);
   return e === "" || e == null || !Number.isFinite(a) ? t : a;
-}, u = (e, t = !1) => e == null || e === "" ? t : e === !0 || e === "true" || e === 1 || e === "1", Q = (e) => Array.isArray(e) ? e : [], I = (e) => {
+}, u = (e, t = !1) => e == null || e === "" ? t : e === !0 || e === "true" || e === 1 || e === "1", V = (e) => Array.isArray(e) ? e : [], R = (e) => {
   var t, a;
   try {
     const n = (a = (t = y()) == null ? void 0 : t.money) == null ? void 0 : a.call(t, e);
     if (n) return String(n);
   } catch {
   }
-  return `${Math.round(e * 100) / 100} ${x("ر.س", "SAR")}`;
+  return `${Math.round(e * 100) / 100} ${v("ر.س", "SAR")}`;
 };
-async function V(e, t = 1, a) {
+async function Z(e, t = 1, a) {
   var n, r, i;
-  await X();
+  await Q();
   try {
     return await ((i = (r = (n = y()) == null ? void 0 : n.cart) == null ? void 0 : r.addItem) == null ? void 0 : i.call(r, a ? { id: e, quantity: t, notes: a } : { id: e, quantity: t })), !0;
   } catch {
     return !1;
   }
 }
-function Z(e, t = !0) {
+function tt(e, t = !0) {
   var a, n, r;
   try {
     (r = t ? (a = y()) == null ? void 0 : a.success : (n = y()) == null ? void 0 : n.error) == null || r(e);
   } catch {
   }
 }
-const tt = (e, t) => {
+const et = (e, t) => {
   var a, n, r;
   try {
     (r = (n = (a = y()) == null ? void 0 : a.event) == null ? void 0 : n.on) == null || r.call(n, e, t);
   } catch {
   }
-}, D = "tw_smart_mem_v1", R = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
+}, D = "tw_smart_mem_v1", O = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
 function B() {
   try {
-    return { ...R(), ...JSON.parse(localStorage.getItem(D) || "{}") };
+    return { ...O(), ...JSON.parse(localStorage.getItem(D) || "{}") };
   } catch {
-    return R();
+    return O();
   }
 }
-function et(e) {
+function at(e) {
   try {
     localStorage.setItem(D, JSON.stringify(e));
   } catch {
@@ -84,9 +84,9 @@ function et(e) {
 }
 function z(e) {
   const t = B();
-  return e(t), et(t), t;
+  return e(t), at(t), t;
 }
-function at() {
+function rt() {
   let e = !1;
   try {
     e = !sessionStorage.getItem(D), sessionStorage.setItem(D, "1");
@@ -96,12 +96,12 @@ function at() {
     t.visits += 1, t.last = Date.now();
   }) : B();
 }
-const F = (e, t = 1) => z((a) => {
+const E = (e, t = 1) => z((a) => {
   a.seen[e.id] = (a.seen[e.id] || 0) + t, a.prices = [...a.prices.slice(-29), e.price], e.category && (a.tags[e.category] = (a.tags[e.category] || 0) + t);
 });
-let O = !1;
-function rt() {
-  O || (O = !0, tt("cart::item.added", (e) => {
+let T = !1;
+function nt() {
+  T || (T = !0, et("cart::item.added", (e) => {
     var a;
     const t = Number(((a = e == null ? void 0 : e.data) == null ? void 0 : a.product_id) ?? 0);
     t && z((n) => {
@@ -109,10 +109,10 @@ function rt() {
     });
   }));
 }
-const nt = () => {
+const ot = () => {
   const e = innerWidth, t = navigator.userAgent;
   return /iPad|Tablet/i.test(t) || e >= 700 && e < 1024 && "ontouchstart" in window ? "tablet" : /Mobi|Android|iPhone/i.test(t) || e < 700 ? "mobile" : "desktop";
-}, U = () => {
+}, q = () => {
   try {
     return window.top !== window.self || /[?&](preview|edit_mode|theme_preview)=/.test(location.search);
   } catch {
@@ -122,25 +122,25 @@ const nt = () => {
   const e = new URLSearchParams(location.search).get("tw_date"), t = e ? /* @__PURE__ */ new Date(e + "T12:00:00") : null;
   return t && !isNaN(+t) ? t : /* @__PURE__ */ new Date();
 };
-var ot = Object.defineProperty, st = (e, t, a, n) => {
+var st = Object.defineProperty, ct = (e, t, a, n) => {
   for (var r = void 0, i = e.length - 1, l; i >= 0; i--)
     (l = e[i]) && (r = l(t, a, r) || r);
-  return r && ot(t, a, r), r;
+  return r && st(t, a, r), r;
 };
-const ct = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, T = /* @__PURE__ */ new Set();
-function lt(e) {
-  const t = ct[e];
-  if (!t || T.has(t)) return t;
-  T.add(t);
+const lt = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, L = /* @__PURE__ */ new Set();
+function dt(e) {
+  const t = lt[e];
+  if (!t || L.has(t)) return t;
+  L.add(t);
   const a = document.createElement("link");
   return a.rel = "stylesheet", a.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(t)}:wght@400;500;700;800&display=swap`, document.head.appendChild(a), t;
 }
-const dt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, pt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], G = class G extends q {
+const pt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, ft = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], G = class G extends J {
   get c() {
     return this.config ?? {};
   }
   connectedCallback() {
-    super.connectedCallback(), rt(), at();
+    super.connectedCallback(), nt(), rt();
   }
   firstUpdated() {
     if (!("IntersectionObserver" in window)) {
@@ -156,19 +156,17 @@ const dt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
     var t;
     super.disconnectedCallback(), (t = this.io) == null || t.disconnect();
   }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   hiddenNow() {
-    const t = this.c, a = Date.now(), n = Date.parse(String(t.s_from || "")), r = Date.parse(String(t.s_to || ""));
-    if (Number.isFinite(n) && a < n || Number.isFinite(r) && a > r) return !0;
-    const i = nt();
-    return !!(u(t.s_hide_mobile) && i === "mobile" || u(t.s_hide_desktop) && i !== "mobile");
+    const t = this.c, a = ot();
+    return !!(u(t.s_hide_mobile) && a === "mobile" || u(t.s_hide_desktop) && a !== "mobile");
   }
   vars(t = "") {
     const a = this.c, n = [], r = (l, s) => {
       s !== "" && s != null && n.push(`${l}:${s}`);
     };
-    r("--a", a.s_accent || ""), r("--a2", a.s_accent2 || ""), r("--bgc", a.s_bg || ""), r("--fgc", a.s_text || ""), r("--cardc", a.s_card || ""), r("--r", `${f(a.s_radius, 22)}px`), r("--gap", `${f(a.s_gap, 18)}px`), r("--ts", `${f(a.s_title_size, 38)}px`), r("--fs", `${f(a.s_text_size, 16)}px`), r("--pt", `${f(a.s_pad_top, 56)}px`), r("--pb", `${f(a.s_pad_bottom, 56)}px`), r("--maxw", dt[g(a.s_width, "normal")] ?? "1240px"), r("--sh", pt[Math.max(0, Math.min(5, f(a.s_shadow, 2)))]), r("--ms", `${f(a.s_anim_ms, 700)}ms`), r("--ov", String(f(a.s_overlay, 45) / 100)), a.s_bg_image && r("--bgimg", `url("${String(a.s_bg_image)}")`);
-    const i = lt(g(a.s_font, "inherit"));
+    u(a.s_custom_colors) && (r("--a", a.s_accent || ""), r("--a2", a.s_accent2 || ""), r("--bgc", a.s_bg || ""), r("--fgc", a.s_text || ""), r("--cardc", a.s_card || "")), r("--r", `${f(a.s_radius, 22)}px`), r("--gap", `${f(a.s_gap, 18)}px`), r("--ts", `${f(a.s_title_size, 38)}px`), r("--fs", `${f(a.s_text_size, 16)}px`), r("--pt", `${f(a.s_pad_top, 56)}px`), r("--pb", `${f(a.s_pad_bottom, 56)}px`), r("--maxw", pt[g(a.s_width, "normal")] ?? "1240px"), r("--sh", ft[Math.max(0, Math.min(5, f(a.s_shadow, 2)))]), r("--ms", `${f(a.s_anim_ms, 700)}ms`), r("--ov", String(f(a.s_overlay, 45) / 100)), a.s_bg_image && r("--bgimg", `url("${String(a.s_bg_image)}")`);
+    const i = dt(g(a.s_font, "inherit"));
     return i && r("font-family", `'${i}', inherit`), n.join(";") + (t ? ";" + t : "");
   }
   cls() {
@@ -188,7 +186,7 @@ const dt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
   /** Section shell with the optional eyebrow, title and subtitle the merchant set (defaults are smart, in both languages). */
   shell(t, a = {}, n = "", r = "", i = !0) {
     if (this.hiddenNow()) return _;
-    const l = this.c, s = v(l.eyebrow, a.eyebrow ?? ""), o = v(l.title, a.title ?? ""), c = v(l.subtitle, a.sub ?? ""), p = i && u(l.s_show_head, !0) && (s || o || c);
+    const l = this.c, s = w(l.eyebrow, a.eyebrow ?? ""), o = w(l.title, a.title ?? ""), c = w(l.subtitle, a.sub ?? ""), p = i && u(l.s_show_head, !0) && (s || o || c);
     return d`<section class="${this.cls()} ${n}" style=${this.vars(r)} id=${String(l.s_anchor || "") || _}>
       <div class="wrap">${p ? d`<header class="head">${s ? d`<span class="eyebrow">${s}</span>` : ""}${o ? d`<h2 class="title">${o}</h2>` : ""}${c ? d`<p class="sub">${c}</p>` : ""}</header>` : ""}
       ${t}</div></section>`;
@@ -196,21 +194,21 @@ const dt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
   /** Setup hints for the merchant, shown only inside Salla's theme editor preview, never to shoppers. */
   hints(t) {
     const a = t.filter(Boolean);
-    return !a.length || !U() || !u(this.c.s_hints, !0) ? "" : d`<aside class="hints" role="note"><b>💡 ${x("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${a.map((n) => d`<li>${n}</li>`)}</ul></aside>`;
+    return !a.length || !q() || !u(this.c.s_hints, !0) ? "" : d`<aside class="hints" role="note"><b>💡 ${v("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${a.map((n) => d`<li>${n}</li>`)}</ul></aside>`;
   }
   card(t, a = {}) {
     var n;
     return d`<article class="pc ${t.available ? "" : "oos"}">
-      <a class="ph" href=${t.url} @click=${() => F(t)}><img src=${t.image} alt=${t.name} loading="lazy" />${(n = a.badges) != null && n.length ? d`<span class="badges">${a.badges}</span>` : ""}</a>
-      <div class="pb"><a class="pn" href=${t.url} @click=${() => F(t)}>${t.name}</a>
-        <div class="pr"><b>${I(t.price)}</b>${t.regular > t.price ? d`<s>${I(t.regular)}</s>` : ""}</div>
+      <a class="ph" href=${t.url} @click=${() => E(t)}><img src=${t.image} alt=${t.name} loading="lazy" />${(n = a.badges) != null && n.length ? d`<span class="badges">${a.badges}</span>` : ""}</a>
+      <div class="pb"><a class="pn" href=${t.url} @click=${() => E(t)}>${t.name}</a>
+        <div class="pr"><b>${R(t.price)}</b>${t.regular > t.price ? d`<s>${R(t.regular)}</s>` : ""}</div>
         ${a.rating !== !1 && t.rating > 0 ? d`<div class="rt">★ ${t.rating.toFixed(1)}${t.ratingCount ? d` <small>(${t.ratingCount})</small>` : ""}</div>` : ""}
         ${a.extra ?? ""}
-        ${a.quick !== !1 ? d`<button class="btn sm" ?disabled=${!t.available} @click=${() => this.add(t)}>${t.available ? x("أضف للسلة", "Add to cart") : x("نفدت الكمية", "Sold out")}</button>` : ""}
+        ${a.quick !== !1 ? d`<button class="btn sm" ?disabled=${!t.available} @click=${() => this.add(t)}>${t.available ? v("أضف للسلة", "Add to cart") : v("نفدت الكمية", "Sold out")}</button>` : ""}
       </div></article>`;
   }
   async add(t, a = 1, n) {
-    F(t, 3), await V(t.id, a, n) ? Z(x("تمت الإضافة للسلة", "Added to cart")) : location.href = t.url;
+    E(t, 3), await Z(t.id, a, n) ? tt(v("تمت الإضافة للسلة", "Added to cart")) : location.href = t.url;
   }
 };
 G.base = N`
@@ -229,6 +227,8 @@ G.base = N`
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }
@@ -284,8 +284,8 @@ G.base = N`
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } :host .sec .wrap > * { opacity: 1 !important; transform: none !important; filter: none !important; } }
   `;
 let k = G;
-st([
-  J({ type: Object })
+ct([
+  K({ type: Object })
 ], k.prototype, "config");
 const C = {
   ramadan: { ar: "رمضان", en: "Ramadan", emoji: "🌙", pal: ["#0f2a3f", "#d9b25f", "#f7efd9"], pri: 9 },
@@ -303,97 +303,97 @@ const C = {
   back_to_school: { ar: "العودة للمدارس", en: "Back to school", emoji: "🎒", pal: ["#1e2f6b", "#ffcc33", "#eef2ff"], pri: 6 },
   summer: { ar: "الصيف", en: "Summer", emoji: "☀️", pal: ["#0f4c5c", "#ffb703", "#fff8e6"], pri: 1 },
   winter: { ar: "الشتاء", en: "Winter", emoji: "❄️", pal: ["#1b263b", "#9ad1ff", "#eef6ff"], pri: 1 }
-}, A = 864e5, h = (e, t, a) => new Date(e, t - 1, a, 0, 0, 0), m = (e, t) => new Date(e.getFullYear(), e.getMonth(), e.getDate() + t);
-let L = null;
-function ft(e) {
+}, A = 864e5, h = (e, t, a) => new Date(e, t - 1, a, 0, 0, 0), b = (e, t) => new Date(e.getFullYear(), e.getMonth(), e.getDate() + t);
+let P = null;
+function ht(e) {
   try {
-    L ?? (L = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric" }));
-    const t = Object.fromEntries(L.formatToParts(e).map((a) => [a.type, a.value]));
+    P ?? (P = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric" }));
+    const t = Object.fromEntries(P.formatToParts(e).map((a) => [a.type, a.value]));
     return { y: parseInt(t.year), m: parseInt(t.month), d: parseInt(t.day) };
   } catch {
     return { y: 0, m: 0, d: 0 };
   }
 }
-function ht(e, t, a, n) {
+function gt(e, t, a, n) {
   const r = [];
   for (let i = 0; i <= n; i++) {
-    const l = m(a, i), s = ft(l);
+    const l = b(a, i), s = ht(l);
     s.m === e && s.d === t && (r.push(l), i += 300);
   }
   return r;
 }
-function gt(e) {
+function ut(e) {
   const t = h(e, 11, 30);
   for (; t.getDay() !== 5; ) t.setDate(t.getDate() - 1);
   return t;
 }
-function ut(e, t, a = 27, n = "before") {
+function mt(e, t, a = 27, n = "before") {
   const r = h(e, t, Math.min(a, new Date(e, t, 0).getDate()));
   if (n !== "none") for (; r.getDay() === 5 || r.getDay() === 6; ) r.setDate(r.getDate() + (n === "before" ? -1 : 1));
   return r;
 }
-function mt(e, t = {}) {
-  const a = m(e, -40), n = 440, r = [], i = (o, c, p, w) => ht(c, p, a, n).forEach((b) => r.push({ id: o, start: b, end: m(b, w) }));
+function bt(e, t = {}) {
+  const a = b(e, -40), n = 440, r = [], i = (o, c, p, m) => gt(c, p, a, n).forEach((x) => r.push({ id: o, start: x, end: b(x, m) }));
   i("ramadan", 9, 1, 29), i("eid_fitr", 10, 1, 3), i("hajj", 12, 1, 7), i("arafah", 12, 9, 0), i("eid_adha", 12, 10, 3), i("hijri_new_year", 1, 1, 0);
   for (const o of [e.getFullYear() - 1, e.getFullYear(), e.getFullYear() + 1]) {
     r.push({ id: "founding", start: h(o, 2, 22), end: h(o, 2, 22) }), r.push({ id: "national", start: h(o, 9, 23), end: h(o, 9, 23) }), r.push({ id: "mothers", start: h(o, 3, 21), end: h(o, 3, 21) });
-    const c = gt(o);
-    r.push({ id: "white_friday", start: m(c, -(t.whiteFridayDays ?? 7)), end: m(c, 3) }), r.push({ id: "summer", start: h(o, 6, 15), end: h(o, 8, 31) }), r.push({ id: "winter", start: h(o, 12, 1), end: h(o + 1, 2, 28) });
+    const c = ut(o);
+    r.push({ id: "white_friday", start: b(c, -(t.whiteFridayDays ?? 7)), end: b(c, 3) }), r.push({ id: "summer", start: h(o, 6, 15), end: h(o, 8, 31) }), r.push({ id: "winter", start: h(o, 12, 1), end: h(o + 1, 2, 28) });
     for (let p = 1; p <= 12; p++) {
-      const w = ut(o, p, t.payDay ?? 27, t.payShift ?? "before");
-      r.push({ id: "payday", start: w, end: m(w, 3) });
-      const b = h(o, p, 10);
-      r.push({ id: "citizen", start: b, end: m(b, 1) });
+      const m = mt(o, p, t.payDay ?? 27, t.payShift ?? "before");
+      r.push({ id: "payday", start: m, end: b(m, 3) });
+      const x = h(o, p, 10);
+      r.push({ id: "citizen", start: x, end: b(x, 1) });
     }
   }
   if (t.school) {
     const o = /* @__PURE__ */ new Date(t.school + "T00:00:00");
-    isNaN(+o) || r.push({ id: "back_to_school", start: m(o, -14), end: o });
+    isNaN(+o) || r.push({ id: "back_to_school", start: b(o, -14), end: o });
   }
   for (const o of r.filter((c) => c.id === "ramadan")) {
     const c = r.find((p) => p.id === "eid_fitr" && +p.start > +o.start && +p.start - +o.start < 32 * A);
-    c && (o.end = m(c.start, -1));
+    c && (o.end = b(c.start, -1));
   }
   const l = +a, s = +a + n * A;
   return r.filter((o) => +o.end >= l && +o.start <= s).sort((o, c) => +o.start - +c.start);
 }
-const P = (e) => +e + A - 1;
-function Y(e, t, a = {}) {
-  const n = mt(e, a).filter((s) => !t || t.includes(s.id)), r = +e, i = n.filter((s) => r >= +s.start && r <= P(s.end)).sort((s, o) => C[o.id].pri - C[s.id].pri), l = n.filter((s) => +s.start > r);
+const Y = (e) => +e + A - 1;
+function W(e, t, a = {}) {
+  const n = bt(e, a).filter((s) => !t || t.includes(s.id)), r = +e, i = n.filter((s) => r >= +s.start && r <= Y(s.end)).sort((s, o) => C[o.id].pri - C[s.id].pri), l = n.filter((s) => +s.start > r);
   return {
     active: i,
     next: l,
-    phase: (s) => r < +s.start ? "soon" : P(s.end) - r < 2 * A && +s.end > +s.start ? "last" : "on",
+    phase: (s) => r < +s.start ? "soon" : Y(s.end) - r < 2 * A && +s.end > +s.start ? "last" : "on",
     dayOf: (s) => Math.floor((r - +s.start) / A) + 1
   };
 }
-const bt = ["ramadan", "eid_fitr", "hajj", "arafah", "eid_adha", "hijri_new_year", "founding", "national", "white_friday", "payday", "citizen", "mothers", "back_to_school", "summer", "winter"], yt = ["citizen", "summer", "winter", "hijri_new_year"], xt = (e) => bt.filter((t) => u(e[`o_${t}`], !yt.includes(t))), vt = (e) => ({ payDay: f(e.pay_day, 27), payShift: g(e.pay_shift, "before"), school: String(e.school_date || "").slice(0, 10), whiteFridayDays: f(e.wf_days, 7) }), wt = (e) => {
+const yt = ["ramadan", "eid_fitr", "hajj", "arafah", "eid_adha", "hijri_new_year", "founding", "national", "white_friday", "payday", "citizen", "mothers", "back_to_school", "summer", "winter"], xt = ["citizen", "summer", "winter", "hijri_new_year"], vt = (e) => yt.filter((t) => u(e[`o_${t}`], !xt.includes(t))), wt = (e) => ({ payDay: f(e.pay_day, 27), payShift: g(e.pay_shift, "before"), school: String(e.school_date || "").slice(0, 10), whiteFridayDays: f(e.wf_days, 7) }), $t = (e) => {
   const t = String(e.preview_date || "").slice(0, 10);
-  if (t && (U() || window.__twDemo)) {
+  if (t && (q() || window.__twDemo)) {
     const a = /* @__PURE__ */ new Date(t + "T12:00:00");
     if (!isNaN(+a)) return a;
   }
   return it();
 };
-function $t(e) {
-  const t = wt(e), a = xt(e), n = vt(e), r = Y(t, a, n), i = g(e.override, "auto");
+function _t(e) {
+  const t = $t(e), a = vt(e), n = wt(e), r = W(t, a, n), i = g(e.override, "auto");
   if (i === "none") return { w: null, phase: "on", day: 0, left: 0, at: t };
   if (i !== "auto") {
-    const o = Y(t, [i], n), c = o.active[0] ?? o.next[0] ?? null;
+    const o = W(t, [i], n), c = o.active[0] ?? o.next[0] ?? null;
     return { w: c, phase: c ? o.phase(c) : "on", day: c ? o.dayOf(c) : 0, left: c ? Math.ceil((+c.start - +t) / 864e5) : 0, at: t };
   }
   if (r.active[0]) return { w: r.active[0], phase: r.phase(r.active[0]), day: r.dayOf(r.active[0]), left: 0, at: t };
   const l = f(e.lead_days, 14), s = r.next.find((o) => (+o.start - +t) / 864e5 <= (C[o.id].pri >= 8 ? l : Math.min(l, 5)));
   return s ? { w: s, phase: "soon", day: 0, left: Math.ceil((+s.start - +t) / 864e5), at: t } : { w: null, phase: "on", day: 0, left: 0, at: t };
 }
-function E(e, t = "deco") {
+function F(e, t = "deco") {
   const a = "var(--o2, #d9b25f)";
   return e === "ramadan" || e === "hajj" || e === "arafah" || e === "hijri_new_year" ? d`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true">${[40, 110, 300, 360].map((n, r) => $`<g transform=${`translate(${n} 0)`} class="sw" style=${`animation-delay:${r * 0.4}s`}><line x1="0" y1="0" x2="0" y2=${50 + r * 18} stroke=${a} stroke-width="1.5"/><g transform=${`translate(0 ${50 + r * 18})`}><path d="M-12 0h24l-4 8h-16z" fill=${a}/><rect x="-10" y="8" width="20" height="30" rx="6" fill=${a} opacity=".9"/><rect x="-6" y="12" width="12" height="22" rx="4" fill="#fff6d8" opacity=".85"/><path d="M-10 38h20l-4 6h-12z" fill=${a}/></g></g>`)}
       <path d="M215 40a38 38 0 1 0 30 62 32 32 0 1 1-30-62z" fill=${a}/><circle cx="262" cy="52" r="3" fill=${a}/><circle cx="180" cy="30" r="2" fill=${a}/></svg>` : e === "eid_fitr" || e === "eid_adha" || e === "mothers" ? d`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true">${Array.from({ length: 14 }, (n, r) => $`<path class="tw" style=${`animation-delay:${r % 5 * 0.3}s`} transform=${`translate(${r * 53 % 390} ${r * 37 % 200}) scale(${0.5 + r % 3 * 0.3})`} d="M0-10l2.6 7.4L10 0l-7.4 2.6L0 10l-2.6-7.4L-10 0l7.4-2.6z" fill=${a}/>`)}
       ${[60, 330].map((n, r) => $`<g class="sw" style=${`animation-delay:${r}s`}><line x1=${n} y1="0" x2=${n} y2="70" stroke=${a}/><circle cx=${n} cy="86" r="16" fill=${r ? "#f28fad" : a}/></g>`)}</svg>` : e === "national" || e === "founding" ? d`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true"><path d="M0 0h400v14c-30 10-50 10-80 0s-50-10-80 0-50 10-80 0-50-10-80 0-50 10-80 0z" fill=${e === "national" ? "#0b6b43" : "#7a4a22"}/>
       ${Array.from({ length: 9 }, (n, r) => $`<path class="sw" style=${`animation-delay:${r * 0.2}s`} transform=${`translate(${20 + r * 45} 14)`} d="M0 0h26l-13 22z" fill=${r % 2 ? e === "national" ? "#fff" : "#c8a165" : e === "national" ? "#0b6b43" : "#4a2c17"}/>`)}</svg>` : e === "white_friday" || e === "payday" || e === "citizen" ? d`<svg class=${t} viewBox="0 0 400 220" aria-hidden="true">${Array.from({ length: 10 }, (n, r) => $`<g class="fall" style=${`animation-delay:${r * 0.5}s;transform-origin:${30 + r * 38}px 0`}><rect x=${20 + r * 38} y=${10 + r % 4 * 30} width="26" height="16" rx="4" fill=${r % 2 ? a : "currentColor"} opacity=".7" transform=${`rotate(${r % 5 * 12 - 24} ${30 + r * 38} ${18 + r % 4 * 30})`}/></g>`)}</svg>` : d``;
 }
-const _t = {
+const kt = {
   ramadan: { soon: ["رمضان على الأبواب", "جهّز سفرتك وهداياك قبل الزحمة", "Ramadan is near", "Get ready before the rush"], on: ["رمضان كريم", "كل احتياجات الشهر الفضيل في مكان واحد", "Ramadan Kareem", "Everything for the holy month"], cta: ["تسوّق رمضان", "Shop Ramadan"] },
   eid_fitr: { soon: ["العيد قرّب", "كمّل تجهيزات العيد قبل لا يخلص الوقت", "Eid is coming", "Finish your Eid shopping in time"], on: ["عيدكم مبارك", "كل عام وأنتم بخير، فرحة العيد تكمل معنا", "Eid Mubarak", "Celebrate with us"], cta: ["هدايا العيد", "Eid gifts"] },
   hajj: { soon: ["عشر ذي الحجة", "أيام مباركة قادمة", "Dhul-Hijjah", "Blessed days ahead"], on: ["أيام عشر ذي الحجة", "خير الأيام، وأجمل الهدايا", "The best ten days", "The best days, the finest gifts"], cta: ["تسوّق الآن", "Shop now"] },
@@ -409,16 +409,16 @@ const _t = {
   back_to_school: { soon: ["العودة للمدارس", "جهّز كل شي قبل أول يوم", "Back to school", "Ready before day one"], on: ["العودة للمدارس", "بداية سنة بكل ما يحتاجونه", "Back to school", "Everything they need"], cta: ["تجهيزات المدارس", "School essentials"] },
   summer: { soon: ["الصيف جاي", "جهّز نفسك للإجازة", "Summer is coming", "Get vacation-ready"], on: ["صيفكم أحلى", "اختيارات الصيف والسفر", "Summer vibes", "Summer and travel picks"], cta: ["تسوّق الصيف", "Shop summer"] },
   winter: { soon: ["الشتاء قرّب", "دفّ نفسك بأجمل الاختيارات", "Winter is near", "Stay warm in style"], on: ["أجواء الشتاء", "دفء وأناقة", "Winter mood", "Warm and elegant"], cta: ["تسوّق الشتاء", "Shop winter"] }
-}, kt = N`
-  .deco { position: absolute; inset: 0 0 auto 0; width: 100%; height: auto; max-height: 100%; pointer-events: none; z-index: 0; color: var(--o1); }
+}, At = N`
+  .deco { position: absolute; inset: 0 0 auto 0; width: 100%; height: auto; max-height: 100%; pointer-events: none; z-index: 0; color: var(--o1); opacity: .5; } @media (max-width: 760px) { .deco { opacity: .32; } }
   .sw { animation: sw 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: top center; } @keyframes sw { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
   .tw { animation: tw 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; } @keyframes tw { to { opacity: .25; } }
   .fall { animation: fl 6s linear infinite; } @keyframes fl { from { transform: translateY(-30px); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(220px); opacity: 0; } }
 `;
-var At = Object.defineProperty, jt = (e, t, a, n) => {
+var jt = Object.defineProperty, Dt = (e, t, a, n) => {
   for (var r = void 0, i = e.length - 1, l; i >= 0; i--)
     (l = e[i]) && (r = l(t, a, r) || r);
-  return r && At(t, a, r), r;
+  return r && jt(t, a, r), r;
 };
 const M = class M extends k {
   constructor() {
@@ -430,19 +430,19 @@ const M = class M extends k {
     g(this.c.mode, "strip") === "overlay" && t && setTimeout(() => this.gone = !0, t * 1e3);
   }
   render() {
-    const t = this.c, a = H(), n = $t(t);
-    if (!n.w || n.phase === "soon" && !u(t.show_soon, !1) || this.gone) return this.hints([x("الزينة تظهر تلقائياً في أيام المواسم المفعلة فقط.", "Decorations appear by themselves on enabled occasion days.")]) || _;
+    const t = this.c, a = U(), n = _t(t);
+    if (!n.w || n.phase === "soon" && !u(t.show_soon, !1) || this.gone) return this.hints([v("الزينة تظهر تلقائياً في أيام المواسم المفعلة فقط.", "Decorations appear by themselves on enabled occasion days.")]) || _;
     const r = n.w.id, i = C[r], l = g(t.mode, "strip"), s = `decor-${r}-${n.w.start.getFullYear()}`;
     if (u(t.once, !1) && B().dismissed[s]) return _;
     const o = () => {
       this.gone = !0, z((S) => {
         S.dismissed[s] = Date.now();
       });
-    }, c = `--o1:${t.color1 || i.pal[0]};--o2:${t.color2 || i.pal[1]};--o3:${t.color3 || i.pal[2]};--sh2:${f(t.height, 180)}px`, p = Q(t.greetings).find((S) => g(S.occasion) === r), w = p && v(p.text) || _t[r].on[a ? 2 : 0], b = p && v(p.sub) || (n.phase === "soon" ? x(`باقي ${n.left} أيام`, `${n.left} days to go`) : v(t.signature, ""));
-    return this.hiddenNow() ? _ : l === "overlay" ? d`<div class="overlay" style=${c}>${E(r)}</div>` : l === "corner" ? d`<div class="corner" style=${c}>${E(r)}<span style="position:relative">${i.emoji}</span><button class="x" @click=${o} aria-label="close">×</button></div>` : this.shell(d`<div class="strip" style=${c}>${E(r)}<div class="in"><b>${i.emoji} ${w}</b>${b ? d`<span>${b}</span>` : ""}</div>${u(t.closable, !1) ? d`<button class="x" @click=${o}>×</button>` : ""}</div>`, { title: "" });
+    }, c = u(t.custom_palette), p = `--o1:${c && t.color1 || i.pal[0]};--o2:${c && t.color2 || i.pal[1]};--o3:${c && t.color3 || i.pal[2]};--sh2:${f(t.height, 180)}px`, m = V(t.greetings).find((S) => g(S.occasion) === r), x = m && w(m.text) || kt[r].on[a ? 2 : 0], I = m && w(m.sub) || (n.phase === "soon" ? v(`باقي ${n.left} أيام`, `${n.left} days to go`) : w(t.signature, ""));
+    return this.hiddenNow() ? _ : l === "overlay" ? d`<div class="overlay" style=${p}>${F(r)}</div>` : l === "corner" ? d`<div class="corner" style=${p}>${F(r)}<span style="position:relative">${i.emoji}</span><button class="x" @click=${o} aria-label="close">×</button></div>` : this.shell(d`<div class="strip" style=${p}>${F(r)}<div class="in"><b>${i.emoji} ${x}</b>${I ? d`<span>${I}</span>` : ""}</div>${u(t.closable, !1) ? d`<button class="x" @click=${o}>×</button>` : ""}</div>`, { title: "" });
   }
 };
-M.styles = [k.base, kt, N`
+M.styles = [k.base, At, N`
     .strip { position: relative; overflow: hidden; min-height: var(--sh2, 150px); border-radius: var(--r); display: grid; place-items: center; text-align: center; padding: 26px; background: linear-gradient(135deg, var(--o1), color-mix(in srgb, var(--o1) 60%, #000)); color: var(--o3); box-shadow: var(--sh); }
     .strip .deco { opacity: .55; } .strip .in { position: relative; z-index: 1; display: grid; gap: 6px; text-shadow: 0 2px 12px #0006; } .strip b { font-size: clamp(22px, 3.4vw, 38px); } .strip span { opacity: .85; }
     .overlay { position: fixed; inset: 0; z-index: 80; pointer-events: none; color: var(--o1); } .overlay .deco { height: 40vh; max-height: none; }
@@ -450,8 +450,8 @@ M.styles = [k.base, kt, N`
     .corner .deco { opacity: .7; } .x { position: absolute; top: 8px; inset-inline-end: 12px; background: none; border: 0; color: inherit; font-size: 22px; cursor: pointer; pointer-events: auto; z-index: 2; }
   `];
 let j = M;
-jt([
-  K()
+Dt([
+  X()
 ], j.prototype, "gone");
 typeof j < "u" && j.registerSallaComponent("salla-mawaqeet-decor");
 export {

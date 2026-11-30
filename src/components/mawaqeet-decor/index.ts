@@ -26,7 +26,7 @@ export default class MawaqeetDecor extends Smart {
     const id = cur.w.id; const m = OCC[id]; const mode = opt(c.mode, 'strip');
     const key = `decor-${id}-${cur.w.start.getFullYear()}`; if (bool(c.once, false) && mem().dismissed[key]) return nothing;
     const close = () => { this.gone = true; update((x) => { x.dismissed[key] = Date.now(); }); };
-    const pal = `--o1:${c.color1 || m.pal[0]};--o2:${c.color2 || m.pal[1]};--o3:${c.color3 || m.pal[2]};--sh2:${num(c.height, 180)}px`;
+    const own = bool(c.custom_palette); const pal = `--o1:${(own && c.color1) || m.pal[0]};--o2:${(own && c.color2) || m.pal[1]};--o3:${(own && c.color3) || m.pal[2]};--sh2:${num(c.height, 180)}px`;
     const ov = list<R>(c.greetings).find((g) => opt(g.occasion) === id);
     const text = (ov && L(ov.text)) || COPY[id].on[en ? 2 : 0]; const sub = (ov && L(ov.sub)) || (cur.phase === 'soon' ? t(`باقي ${cur.left} أيام`, `${cur.left} days to go`) : L(c.signature, ''));
     if (this.hiddenNow()) return nothing;
