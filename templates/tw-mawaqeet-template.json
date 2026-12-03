@@ -167,7 +167,7 @@
             },
             {
               "id": "image",
-              "icon": "sicon-image-landscape",
+              "icon": "sicon-image",
               "type": "string",
               "format": "image",
               "label": "الصورة",
@@ -560,7 +560,7 @@
         },
         {
           "id": "color1",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -570,7 +570,7 @@
         },
         {
           "id": "color2",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -580,7 +580,7 @@
         },
         {
           "id": "color3",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -650,7 +650,7 @@
         },
         {
           "id": "image",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة عامة (تظهر بجانب النص)",
@@ -659,7 +659,7 @@
         },
         {
           "id": "img_ramadan",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة رمضان",
@@ -668,7 +668,7 @@
         },
         {
           "id": "img_eid_fitr",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة عيد الفطر",
@@ -677,7 +677,7 @@
         },
         {
           "id": "img_hajj",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة عشر ذي الحجة",
@@ -686,7 +686,7 @@
         },
         {
           "id": "img_arafah",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة يوم عرفة",
@@ -695,7 +695,7 @@
         },
         {
           "id": "img_eid_adha",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة عيد الأضحى",
@@ -704,7 +704,7 @@
         },
         {
           "id": "img_hijri_new_year",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة رأس السنة الهجرية",
@@ -713,7 +713,7 @@
         },
         {
           "id": "img_founding",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة يوم التأسيس",
@@ -722,7 +722,7 @@
         },
         {
           "id": "img_national",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة اليوم الوطني",
@@ -731,7 +731,7 @@
         },
         {
           "id": "img_white_friday",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "صورة الجمعة البيضاء",
@@ -943,7 +943,7 @@
         },
         {
           "id": "s_accent",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -953,7 +953,7 @@
         },
         {
           "id": "s_accent2",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -963,7 +963,7 @@
         },
         {
           "id": "s_bg",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -973,7 +973,7 @@
         },
         {
           "id": "s_text",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -983,7 +983,7 @@
         },
         {
           "id": "s_card",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -993,7 +993,7 @@
         },
         {
           "id": "s_bg_image",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -1791,7 +1791,7 @@
         },
         {
           "id": "color1",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -1801,7 +1801,7 @@
         },
         {
           "id": "color2",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -1811,7 +1811,7 @@
         },
         {
           "id": "color3",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -2109,7 +2109,7 @@
         },
         {
           "id": "s_accent",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -2119,7 +2119,7 @@
         },
         {
           "id": "s_accent2",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -2129,7 +2129,7 @@
         },
         {
           "id": "s_bg",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -2139,7 +2139,7 @@
         },
         {
           "id": "s_text",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -2149,7 +2149,7 @@
         },
         {
           "id": "s_card",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -2159,7 +2159,7 @@
         },
         {
           "id": "s_bg_image",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -3156,7 +3156,7 @@
         },
         {
           "id": "s_accent",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -3166,7 +3166,7 @@
         },
         {
           "id": "s_accent2",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -3176,7 +3176,7 @@
         },
         {
           "id": "s_bg",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -3186,7 +3186,7 @@
         },
         {
           "id": "s_text",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -3196,7 +3196,7 @@
         },
         {
           "id": "s_card",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -3206,7 +3206,7 @@
         },
         {
           "id": "s_bg_image",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -3887,7 +3887,7 @@
         },
         {
           "id": "color1",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -3897,7 +3897,7 @@
         },
         {
           "id": "color2",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -3907,7 +3907,7 @@
         },
         {
           "id": "color3",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -4307,7 +4307,7 @@
         },
         {
           "id": "s_accent",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -4317,7 +4317,7 @@
         },
         {
           "id": "s_accent2",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -4327,7 +4327,7 @@
         },
         {
           "id": "s_bg",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -4337,7 +4337,7 @@
         },
         {
           "id": "s_text",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -4347,7 +4347,7 @@
         },
         {
           "id": "s_card",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -4357,7 +4357,7 @@
         },
         {
           "id": "s_bg_image",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -5035,7 +5035,7 @@
         },
         {
           "id": "color1",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -5045,7 +5045,7 @@
         },
         {
           "id": "color2",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -5181,7 +5181,7 @@
         },
         {
           "id": "s_accent",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -5191,7 +5191,7 @@
         },
         {
           "id": "s_accent2",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -5201,7 +5201,7 @@
         },
         {
           "id": "s_bg",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -5211,7 +5211,7 @@
         },
         {
           "id": "s_text",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -5221,7 +5221,7 @@
         },
         {
           "id": "s_card",
-          "icon": "sicon-color-palette",
+          "icon": "sicon-art-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
@@ -5231,7 +5231,7 @@
         },
         {
           "id": "s_bg_image",
-          "icon": "sicon-image-landscape",
+          "icon": "sicon-image",
           "type": "string",
           "format": "image",
           "label": "🖼️ صورة خلفية للقسم (اختياري)",
